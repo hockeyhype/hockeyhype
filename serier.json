@@ -465,6 +465,12 @@
      "serie": "U14P Grupp C1",
      "kategori": "U14P",
      "endast_tabell": true
+    },
+    {
+     "id": "22399",
+     "serie": "U16F Grupp B",
+     "kategori": "U16F",
+     "endast_tabell": false
     }
    ]
   },
