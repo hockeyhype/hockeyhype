@@ -471,6 +471,72 @@
      "serie": "U16F Grupp B",
      "kategori": "U16F",
      "endast_tabell": false
+    },
+    {
+     "id": "22352",
+     "serie": "U15P DM A-slutspel",
+     "kategori": "U15P",
+     "endast_tabell": false
+    },
+    {
+     "id": "22353",
+     "serie": "U15P DM B-slutspel",
+     "kategori": "U15P",
+     "endast_tabell": false
+    },
+    {
+     "id": "22354",
+     "serie": "U15P DM C-slutspel",
+     "kategori": "U15P",
+     "endast_tabell": false
+    },
+    {
+     "id": "22355",
+     "serie": "U15P DM D-slutspel",
+     "kategori": "U15P",
+     "endast_tabell": false
+    },
+    {
+     "id": "22478",
+     "serie": "U15P DM E-slutspel",
+     "kategori": "U15P",
+     "endast_tabell": false
+    },
+    {
+     "id": "22356",
+     "serie": "U15P DM F-slutspel",
+     "kategori": "U15P",
+     "endast_tabell": false
+    },
+    {
+     "id": "22357",
+     "serie": "U14P DM A-slutspel",
+     "kategori": "U14P",
+     "endast_tabell": true
+    },
+    {
+     "id": "22358",
+     "serie": "U14P DM B-slutspel",
+     "kategori": "U14P",
+     "endast_tabell": true
+    },
+    {
+     "id": "22359",
+     "serie": "U14P DM C-slutspel",
+     "kategori": "U14P",
+     "endast_tabell": true
+    },
+    {
+     "id": "22360",
+     "serie": "U14P DM D-slutspel",
+     "kategori": "U14P",
+     "endast_tabell": true
+    },
+    {
+     "id": "22361",
+     "serie": "U14P DM E-slutspel",
+     "kategori": "U14P",
+     "endast_tabell": true
     }
    ]
   },

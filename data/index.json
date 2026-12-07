@@ -12,13 +12,13 @@
    ]
   },
   "2026-27": {
-   "uppdaterad": "2026-12-06",
-   "tid": "21:10",
+   "uppdaterad": "2026-12-07",
+   "tid": "17:41",
    "distrikt": [
     {
      "namn": "Stockholm",
      "fil": "stockholm.json",
-     "grupper": 78
+     "grupper": 89
     },
     {
      "namn": "Uppland",
