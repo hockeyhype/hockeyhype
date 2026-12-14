@@ -3,7 +3,7 @@
     python hitta_serier.py                    # region Öst, skriver serier.json
     python hitta_serier.py --distrikt Stockholm Uppland
     python hitta_serier.py --lagg-till        # lägger bara till nya serier i befintliga serier.json
-                                              # (används av måndagskörningen)
+                                              # (används av morgonkörningen)
 
 Går igenom distriktets meny på swehockey, plockar ut ungdomsligorna (U14-U16 pojkar och flickor)
 och listar säsongens grupper i varje liga. Cuper, träningsmatcher och yngre åldrar hoppas över.

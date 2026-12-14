@@ -70,16 +70,18 @@ jobs:
         if: steps.tid.outputs.kor == 'true'
         with:
           python-version: "3.12"
-      - name: Leta efter nya serier (måndagsmorgon och körningar för hand)
+      - name: Leta efter nya serier (morgonkörningen och körningar för hand)
         if: steps.tid.outputs.kor == 'true'
         env:
           SCHEMA: ${{ github.event.schedule }}
         run: |
-          if [ "${{ github.event_name }}" = workflow_dispatch ] || { [ "$SCHEMA" = "0 5 * * *" ] && [ "$(date +%u)" = 1 ]; }; then
+          # Varje morgon, inte bara måndagar: nya serier dyker upp mitt i veckan och GitHub försenar ofta
+          # morgonkörningen med många timmar (2026-12-14 hade måndagens körning inte startat kl 09).
+          if [ "${{ github.event_name }}" = workflow_dispatch ] || [ "$SCHEMA" = "0 5 * * *" ]; then
             # Lägger bara till nya serier. Misslyckas skanningen körs uppdateringen ändå, med den gamla listan.
             python hitta_serier.py --lagg-till || echo "::warning::Skanningen efter nya serier misslyckades - befintlig serielista används"
           else
-            echo "Bara måndagsmorgon och körningar för hand."
+            echo "Bara morgonkörningen och körningar för hand."
           fi
       - name: Hämta data från swehockey
         if: steps.tid.outputs.kor == 'true'

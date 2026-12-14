@@ -654,6 +654,30 @@
      "serie": "U18H Division 1 Östra C",
      "kategori": "U18H",
      "endast_tabell": false
+    },
+    {
+     "id": "22542",
+     "serie": "U18 Herr Allettan Östra Fortsättning",
+     "kategori": "U18H",
+     "endast_tabell": false
+    },
+    {
+     "id": "22527",
+     "serie": "U18 Herr Division 1 Östra Forts A",
+     "kategori": "U18H",
+     "endast_tabell": false
+    },
+    {
+     "id": "22559",
+     "serie": "U18 Herr Division 1 Östra Forts B",
+     "kategori": "U18H",
+     "endast_tabell": false
+    },
+    {
+     "id": "22473",
+     "serie": "U18 Regional Herr Fortsättning Vår Östra",
+     "kategori": "U18H",
+     "endast_tabell": false
     }
    ]
   }
