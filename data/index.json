@@ -12,8 +12,8 @@
    ]
   },
   "2026-27": {
-   "uppdaterad": "2026-12-13",
-   "tid": "20:50",
+   "uppdaterad": "2026-12-14",
+   "tid": "10:15",
    "distrikt": [
     {
      "namn": "Stockholm",
@@ -33,7 +33,7 @@
     {
      "namn": "Region Öst",
      "fil": "region-ost.json",
-     "grupper": 7
+     "grupper": 11
     }
    ]
   }
