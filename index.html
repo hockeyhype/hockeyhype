@@ -219,15 +219,7 @@ button{font:inherit;color:inherit;}
 .tillbaka-knapp[hidden]{display:none;}
 .tillbaka-knapp + .brand{margin-right:auto;}
 .topbar-info{display:none;} /* visas bara pa mobil, se @media nedan */
-.region-val{font:inherit;font-weight:700;color:var(--text);background:transparent;border:0;padding:0 2px;cursor:pointer;
-  -webkit-appearance:none;appearance:none;padding-right:14px;
-  background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);
-  background-position:right 5px top 55%,right 1px top 55%;background-size:4px 4px;background-repeat:no-repeat;}
-.region-val:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px;}
-.region-val option{color:#000;}
-select.dropdown-toggle.region-val{width:100%;background-image:none;padding-right:28px;font-weight:600;}
-#fgRegion .dropdown{position:relative;}
-#fgRegion .dropdown::after{content:"▾";position:absolute;right:10px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--text-muted);font-size:12px;}
+.dp-item input[type=radio]{width:15px;height:15px;accent-color:var(--accent);flex:none;cursor:pointer;margin:0;}
 .tillbaka-knapp svg{width:22px;height:22px;}
 .brand{display:flex;align-items:baseline;gap:10px;cursor:pointer;border-radius:10px;transition:opacity .15s;}
 .brand:hover{opacity:.85;}
@@ -1073,8 +1065,9 @@ body.vy-match .mv-flikar{position:sticky;top:calc(var(--topbar-h, 77px) - 1px);z
       <div class="filter-bar">
       <div class="filter-group" id="fgRegion" hidden>
         <span class="flabel">Region</span>
-        <div class="dropdown">
-          <select class="dropdown-toggle region-val" id="regionFilter" aria-label="Välj region"></select>
+        <div class="dropdown" id="ddRegion">
+          <button class="dropdown-toggle" type="button" aria-label="Välj region"><span class="dt-label" id="regionLabel">Öst</span><span class="chev">▾</span></button>
+          <div class="dropdown-panel" id="regionPanel" role="radiogroup" aria-label="Region"></div>
         </div>
       </div>
       <div class="filter-group">
@@ -1381,8 +1374,10 @@ function renderRegionFilter(){
   fg.hidden = regioner.length < 2;
   if (fg.hidden) return;
   const vald = aktivRegion();
-  document.getElementById('regionFilter').innerHTML = regioner.map(r =>
-    `<option value="${esc(r)}"${r === vald ? ' selected' : ''}>${esc(r)}</option>`).join('');
+  document.getElementById('regionLabel').textContent = vald;
+  document.getElementById('regionPanel').innerHTML = regioner.map(r =>
+    `<label class="dp-item"><input type="radio" name="region" class="region-val" value="${esc(r)}"${r === vald ? ' checked' : ''}>` +
+    `<span class="label">${esc(r)}</span></label>`).join('');
 }
 // Forvald region utifran besokarens lan (workern svarar med Cloudflares ungefarliga plats, inget
 // sparas). Bara om besokaren inte sjalv valt region, och hogst en kort stund - annars Ost.
@@ -1410,7 +1405,10 @@ async function bytRegion(region, spara = true){
   renderAll();
 }
 document.addEventListener('change', e => {
-  if (e.target.classList && e.target.classList.contains('region-val')) bytRegion(e.target.value);
+  if (e.target.classList && e.target.classList.contains('region-val')) {
+    document.querySelectorAll('.dropdown.open').forEach(d => d.classList.remove('open'));
+    bytRegion(e.target.value);
+  }
 });
 async function laddaSasong(sasong){
   const region = aktivRegion(sasong);
