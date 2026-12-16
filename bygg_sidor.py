@@ -15,7 +15,7 @@ import argparse, datetime, html, os, re, unicodedata
 import hockeydata
 
 BAS = "https://hockeyhype.se"
-OMRADE = "region Öst, Syd och Väst"
+OMRADE = "region Öst, Syd, Väst och Norr"
 KATEGORIER = hockeydata.KATEGORIER
 MANADER = ["jan", "feb", "mar", "apr", "maj", "jun", "jul", "aug", "sep", "okt", "nov", "dec"]
 e = html.escape

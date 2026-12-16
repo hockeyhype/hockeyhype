@@ -25,6 +25,11 @@ DISTRIKT = {
     "Östergötland": {"region": "Syd", "id": "21224"},
     "Bohuslän-Dal": {"region": "Syd", "id": "22175"},
     "Blekinge": {"region": "Syd", "id": "22125"},
+    "Jämtland/Härjedalen": {"region": "Norr", "id": "22112"},
+    "Medelpad": {"region": "Norr", "id": "15191"},
+    "Norrbotten": {"region": "Norr", "id": "21570"},
+    "Västerbotten": {"region": "Norr", "id": "15165"},
+    "Ångermanland": {"region": "Norr", "id": "15167"},
     "Dalarna": {"region": "Väst", "id": "21663"},
     "Gästrikland": {"region": "Väst", "id": "21815"},
     "Hälsingland": {"region": "Väst", "id": "22065"},
@@ -41,6 +46,9 @@ REGIONLIGOR = {
     # Syd: U18 Ettan/Div 1, Regional och Div 2, U20 Div 1 och U16 Regional Pojk. Menyns "U20 Regional"
     # pekar på en äldre säsong (J20) och är inte med.
     "Syd": {"U18H": ["22497", "22558", "22536"], "U20H": ["21566"], "U16P": ["21144"]},
+    # Norr: U13-U16 spelas i regionens egna ligor. Ingen U15-serie 2026-27 (menyn pekar på 2025-26).
+    "Norr": {"U18H": ["22549", "22601"], "U20H": ["22453"], "U16P": ["21678", "22438"], "U14P": ["21684"],
+             "U13P": ["21668"], "U16F": ["21975"]},
     "Väst": {"U18H": ["21555", "22267"], "U20H": ["21552", "21053"], "U16P": ["21235"], "U16F": ["21546"]},
 }
 # Yngsta åldern som tas med, och åldrar utan spelarstatistik på swehockey (bara tabell och schema)
@@ -49,7 +57,7 @@ ENDAST_TABELL = ("U13", "U14")
 
 SASONG = "2026-27"
 NAVORD = {"Schedule & Results", "Live", "Overview", "Schedule", "Standings", "Tot/H/A"}
-SKIPPA = re.compile(r"cup|trophy|games|träning|preseas|camp|turnering|poolspel|vårcup|elitcup|kom in", re.I)
+SKIPPA = re.compile(r"cup|trophy|games|träning|preseas|camp|turnering|poolspel|vårcup|elitcup|kom in|anpassad", re.I)
 
 
 def kategori(namn):
@@ -64,9 +72,10 @@ def kategori(namn):
 def _kategori(namn):
     """'U15P Blå Grupp 1' -> U15P, 'U16 P Södermanland' -> U16P, 'F14 ...' -> U14F, 'U14' -> U14P."""
     n = namn.replace("\xa0", " ")
-    m = re.match(r"\s*U\s?(\d{2})\s?-\s?U?\s?\d{2}\s?F\b", n)  # 'U16 - U13F': flickor, äldsta åldern
+    # Åldersspann ('U16 - U13F', 'U13-16 Flick'): den äldsta åldern
+    m = re.match(r"\s*U\s?(\d{2})\s?-\s?U?\s?(\d{2})\s?([PF]\b)?", n)
     if m:
-        return f"U{m.group(1)}F"
+        return f"U{max(m.group(1), m.group(2))}{m.group(3) or 'P'}"
     m = re.match(r"\s*U\s?(\d{2})\s?([PF])\b", n) or re.match(r"\s*U\s?(\d{2})\b()", n)
     if m:
         return f"U{m.group(1)}{m.group(2) or 'P'}"
@@ -123,15 +132,15 @@ def ligans_grupper(gid, foljd=True):
     return grupper
 
 
-def regionligans_grupper(gid, alder="18"):
-    """U18- eller U20-grupperna i en regionligas trädmeny (regionsidorna saknar säsongsrubriker i trädet).
-    Ligans egen sida kan vara länkad som Live eller Schedule i stället för Overview."""
+def regionligans_grupper(gid, kat="U18H"):
+    """Grupperna i åldersklassen kat i en regionligas trädmeny (regionsidorna saknar säsongsrubriker i
+    trädet). Ligans egen sida kan vara länkad som Live eller Schedule i stället för Overview."""
     t = swehockey.get(f"/ScheduleAndResults/Overview/{gid}")
     grupper = []
     for typ, id_, namn in re.findall(r'<li class="\w+Item list-group-item[^"]*">\s*(?:<[^a][^>]*>\s*)*'
                                      r'<a href="/ScheduleAndResults/(\w+)/(\d+)">\s*([^<]*?)\s*</a>', t):
         namn = text(namn)
-        if namn in NAVORD or SKIPPA.search(namn) or not re.match(rf"\s*U\s?{alder}", namn):
+        if namn in NAVORD or SKIPPA.search(namn) or kategori(namn) != kat:
             continue
         if id_ not in [g[0] for g in grupper]:
             grupper.append((id_, namn))
@@ -176,7 +185,7 @@ def main():
         for kat, ligor in REGIONLIGOR.get(region, {}).items():
             for liga in ligor:
                 try:
-                    for id_, namn in regionligans_grupper(liga, kat[1:3]):
+                    for id_, namn in regionligans_grupper(liga, kat):
                         hittade.setdefault(id_, namn)
                         kat_for.setdefault(id_, kat)
                 except Exception as fel:
@@ -186,7 +195,8 @@ def main():
         for id_ in ids:
             # Behåll namnet vi redan har; nya grupper får namnet från swehockeys meny
             namn = kanda.get(id_) or hittade.get(id_) or dict(ligans_grupper(id_)).get(id_) or id_
-            grupper.append({"id": id_, "serie": namn, "kategori": kat_for[id_], "endast_tabell": False})
+            grupper.append({"id": id_, "serie": namn, "kategori": kat_for[id_],
+                            "endast_tabell": kat_for[id_].startswith(ENDAST_TABELL)})
         resultat["distrikt"][f"Region {region}"] = {"region": region, "grupper": grupper}
         skriv_ut(f"Region {region}", grupper)
     if args.lagg_till and os.path.exists(args.ut):

@@ -21,7 +21,8 @@ ImageFile.LOAD_TRUNCATED_IMAGES = True  # några av swehockeys bilder är avkort
 # Distriktens klubbsidor på swehockey (sökvägen efter /District/)
 DISTRIKTSIDOR = ["Stockholm", "Uppland", "Sodermanland", "Gotland",
                  "Skane", "Smaland", "Vastergotland", "Goteborg", "Ostergotland", "BohuslanDals", "Blekinge",
-                 "Dalarna", "Gastrikland", "Halsingland", "Varmland", "Vastmanland", "Orebro"]
+                 "Dalarna", "Gastrikland", "Halsingland", "Varmland", "Vastmanland", "Orebro",
+                 "JamtlHarjedalen", "Medelpad", "Norrbotten", "Vasterbotten", "Angermanland"]
 FARGORD = re.compile(r"\s+(?:\d+|blå|vit|röd|svart|gul|grön|orange|lila|rosa|grå)$")
 
 

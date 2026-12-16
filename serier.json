@@ -2108,6 +2108,226 @@
      "endast_tabell": false
     }
    ]
+  },
+  "Norrbotten": {
+   "region": "Norr",
+   "grupper": [
+    {
+     "id": "21887",
+     "serie": "U20 DM Slutfinal",
+     "kategori": "U20H",
+     "endast_tabell": false
+    }
+   ]
+  },
+  "Region Norr": {
+   "region": "Norr",
+   "grupper": [
+    {
+     "id": "22549",
+     "serie": "U18 Herr Division 1 Norr A Forts",
+     "kategori": "U18H",
+     "endast_tabell": false
+    },
+    {
+     "id": "22550",
+     "serie": "U18 Herr Division 1 Norr B Forts",
+     "kategori": "U18H",
+     "endast_tabell": false
+    },
+    {
+     "id": "21300",
+     "serie": "U18 Herr Division 1 Norr A",
+     "kategori": "U18H",
+     "endast_tabell": false
+    },
+    {
+     "id": "21301",
+     "serie": "U18 Herr Division 1 Norr B",
+     "kategori": "U18H",
+     "endast_tabell": false
+    },
+    {
+     "id": "21291",
+     "serie": "U18 Herr Regional Norr",
+     "kategori": "U18H",
+     "endast_tabell": false
+    },
+    {
+     "id": "21335",
+     "serie": "U18 Herr Regional Norr Forts",
+     "kategori": "U18H",
+     "endast_tabell": false
+    },
+    {
+     "id": "22601",
+     "serie": "U18 Herr Regional Norr Forts Vår",
+     "kategori": "U18H",
+     "endast_tabell": false
+    },
+    {
+     "id": "21334",
+     "serie": "U18 Herr Regional Norr Topp 6",
+     "kategori": "U18H",
+     "endast_tabell": false
+    },
+    {
+     "id": "21294",
+     "serie": "U20 Herr Regional Norr A",
+     "kategori": "U20H",
+     "endast_tabell": false
+    },
+    {
+     "id": "21295",
+     "serie": "U20 Herr Regional Norr B",
+     "kategori": "U20H",
+     "endast_tabell": false
+    },
+    {
+     "id": "22453",
+     "serie": "U20 Herr Regional Norr Forts",
+     "kategori": "U20H",
+     "endast_tabell": false
+    },
+    {
+     "id": "22452",
+     "serie": "U20 Herr Regional Norr Topp 8",
+     "kategori": "U20H",
+     "endast_tabell": false
+    },
+    {
+     "id": "21678",
+     "serie": "U16 Pojk Div 1 Norra A",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "21679",
+     "serie": "U16 Pojk Div 1 Norra B",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "21680",
+     "serie": "U16 Pojk Div 1 Norra C",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "21681",
+     "serie": "U16 Pojk Div 1 Norra D",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "21312",
+     "serie": "U16 Pojk Regional Norr A",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "21313",
+     "serie": "U16 Pojk Regional Norr B",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "22438",
+     "serie": "U16 Pojk Regional Norr Forts",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "22439",
+     "serie": "U16 Pojk Regional Norr Topp 6",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "21684",
+     "serie": "U14 Pojk Mellersta",
+     "kategori": "U14P",
+     "endast_tabell": true
+    },
+    {
+     "id": "21682",
+     "serie": "U14 Pojk Norra A",
+     "kategori": "U14P",
+     "endast_tabell": true
+    },
+    {
+     "id": "21683",
+     "serie": "U14 Pojk Norra B",
+     "kategori": "U14P",
+     "endast_tabell": true
+    },
+    {
+     "id": "21685",
+     "serie": "U14 Pojk Södra A",
+     "kategori": "U14P",
+     "endast_tabell": true
+    },
+    {
+     "id": "21686",
+     "serie": "U14 Pojk Södra B",
+     "kategori": "U14P",
+     "endast_tabell": true
+    },
+    {
+     "id": "21668",
+     "serie": "U13 Pojk Norra A",
+     "kategori": "U13P",
+     "endast_tabell": true
+    },
+    {
+     "id": "21669",
+     "serie": "U13 Pojk Norra B",
+     "kategori": "U13P",
+     "endast_tabell": true
+    },
+    {
+     "id": "21670",
+     "serie": "U13 Pojk Norra C",
+     "kategori": "U13P",
+     "endast_tabell": true
+    },
+    {
+     "id": "21675",
+     "serie": "U13 Pojk Södra A",
+     "kategori": "U13P",
+     "endast_tabell": true
+    },
+    {
+     "id": "21676",
+     "serie": "U13 Pojk Södra B",
+     "kategori": "U13P",
+     "endast_tabell": true
+    },
+    {
+     "id": "21677",
+     "serie": "U13 Pojk Södra C",
+     "kategori": "U13P",
+     "endast_tabell": true
+    },
+    {
+     "id": "21975",
+     "serie": "U13-16 Flick Extra Region Norr",
+     "kategori": "U16F",
+     "endast_tabell": false
+    },
+    {
+     "id": "21965",
+     "serie": "U13-16 Flick Norra Region Norr",
+     "kategori": "U16F",
+     "endast_tabell": false
+    },
+    {
+     "id": "21966",
+     "serie": "U13-16 Flick Södra Region Norr",
+     "kategori": "U16F",
+     "endast_tabell": false
+    }
+   ]
   }
  }
 }
