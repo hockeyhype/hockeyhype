@@ -1825,6 +1825,289 @@
      "endast_tabell": false
     }
    ]
+  },
+  "Dalarna": {
+   "region": "Väst",
+   "grupper": [
+    {
+     "id": "21663",
+     "serie": "U16 Dalarna",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "22275",
+     "serie": "U16 DM",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "21753",
+     "serie": "U15 Dalarna",
+     "kategori": "U15P",
+     "endast_tabell": false
+    },
+    {
+     "id": "22276",
+     "serie": "U15 DM Dalarna",
+     "kategori": "U15P",
+     "endast_tabell": false
+    },
+    {
+     "id": "21754",
+     "serie": "U14 Dalarna",
+     "kategori": "U14P",
+     "endast_tabell": true
+    },
+    {
+     "id": "22277",
+     "serie": "U14 DM Dalarna",
+     "kategori": "U14P",
+     "endast_tabell": true
+    },
+    {
+     "id": "21894",
+     "serie": "U14 F Dalarna",
+     "kategori": "U14F",
+     "endast_tabell": true
+    },
+    {
+     "id": "21770",
+     "serie": "U13 Dalarna",
+     "kategori": "U13P",
+     "endast_tabell": true
+    }
+   ]
+  },
+  "Gästrikland": {
+   "region": "Väst",
+   "grupper": [
+    {
+     "id": "21815",
+     "serie": "U16 Gästrikland",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "21816",
+     "serie": "U15 Gästrikland",
+     "kategori": "U15P",
+     "endast_tabell": false
+    },
+    {
+     "id": "21826",
+     "serie": "U14 Gästrikland",
+     "kategori": "U14P",
+     "endast_tabell": true
+    },
+    {
+     "id": "22599",
+     "serie": "U13 Forts. A",
+     "kategori": "U13P",
+     "endast_tabell": true
+    },
+    {
+     "id": "22600",
+     "serie": "U13 Forts. B",
+     "kategori": "U13P",
+     "endast_tabell": true
+    },
+    {
+     "id": "21843",
+     "serie": "U13 Gästrikland",
+     "kategori": "U13P",
+     "endast_tabell": true
+    }
+   ]
+  },
+  "Värmland": {
+   "region": "Väst",
+   "grupper": [
+    {
+     "id": "22023",
+     "serie": "U18 DM",
+     "kategori": "U18H",
+     "endast_tabell": false
+    },
+    {
+     "id": "21583",
+     "serie": "U16 Värmland",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "22004",
+     "serie": "U16 DM",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "21750",
+     "serie": "U15 Värmland",
+     "kategori": "U15P",
+     "endast_tabell": false
+    },
+    {
+     "id": "21768",
+     "serie": "U14 Värmland",
+     "kategori": "U14P",
+     "endast_tabell": true
+    },
+    {
+     "id": "21806",
+     "serie": "F14 Värmland/Örebro/Västmanland",
+     "kategori": "U14F",
+     "endast_tabell": true
+    },
+    {
+     "id": "21794",
+     "serie": "U13 Värmland",
+     "kategori": "U13P",
+     "endast_tabell": true
+    },
+    {
+     "id": "22024",
+     "serie": "U20 DM",
+     "kategori": "U20H",
+     "endast_tabell": false
+    }
+   ]
+  },
+  "Örebro": {
+   "region": "Väst",
+   "grupper": [
+    {
+     "id": "21690",
+     "serie": "U16 Örebro/Västmanland",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "21755",
+     "serie": "U15 Örebro/Västmanland",
+     "kategori": "U15P",
+     "endast_tabell": false
+    },
+    {
+     "id": "21773",
+     "serie": "U14 Örebro/Västmanland",
+     "kategori": "U14P",
+     "endast_tabell": true
+    },
+    {
+     "id": "21805",
+     "serie": "U13 Örebro/Västmanland",
+     "kategori": "U13P",
+     "endast_tabell": true
+    }
+   ]
+  },
+  "Region Väst": {
+   "region": "Väst",
+   "grupper": [
+    {
+     "id": "21549",
+     "serie": "U18 Division 1 A Västra Herr",
+     "kategori": "U18H",
+     "endast_tabell": false
+    },
+    {
+     "id": "21550",
+     "serie": "U18 Division 1 B Västra Herr",
+     "kategori": "U18H",
+     "endast_tabell": false
+    },
+    {
+     "id": "21555",
+     "serie": "U18 Division 1 C Västra Herr",
+     "kategori": "U18H",
+     "endast_tabell": false
+    },
+    {
+     "id": "21556",
+     "serie": "U18 Division 1 D Västra Herr",
+     "kategori": "U18H",
+     "endast_tabell": false
+    },
+    {
+     "id": "22541",
+     "serie": "U18 Division 1AB Västra Herr Vår",
+     "kategori": "U18H",
+     "endast_tabell": false
+    },
+    {
+     "id": "22560",
+     "serie": "U18 Division 1CD Västra Herr Vår",
+     "kategori": "U18H",
+     "endast_tabell": false
+    },
+    {
+     "id": "21054",
+     "serie": "U18 H Regional Väst",
+     "kategori": "U18H",
+     "endast_tabell": false
+    },
+    {
+     "id": "22180",
+     "serie": "U18 Herr Regional Väst Forts. 6",
+     "kategori": "U18H",
+     "endast_tabell": false
+    },
+    {
+     "id": "22345",
+     "serie": "U18 Herr Regional Väst PlayIn",
+     "kategori": "U18H",
+     "endast_tabell": false
+    },
+    {
+     "id": "22179",
+     "serie": "U18 Herr Regional Väst Top 6",
+     "kategori": "U18H",
+     "endast_tabell": false
+    },
+    {
+     "id": "22267",
+     "serie": "U18 Herr Regional Väst Vår Forts.",
+     "kategori": "U18H",
+     "endast_tabell": false
+    },
+    {
+     "id": "21552",
+     "serie": "U20 Division 1 A Västra Herr",
+     "kategori": "U20H",
+     "endast_tabell": false
+    },
+    {
+     "id": "21551",
+     "serie": "U20 Division 1 B Västra Herr",
+     "kategori": "U20H",
+     "endast_tabell": false
+    },
+    {
+     "id": "21553",
+     "serie": "U20 Division 1 C Västra Herr",
+     "kategori": "U20H",
+     "endast_tabell": false
+    },
+    {
+     "id": "21053",
+     "serie": "U20 Herr Regional Väst",
+     "kategori": "U20H",
+     "endast_tabell": false
+    },
+    {
+     "id": "21235",
+     "serie": "U16 P Regional Väst",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "21546",
+     "serie": "U16 F Regional",
+     "kategori": "U16F",
+     "endast_tabell": false
+    }
+   ]
   }
  }
 }

@@ -1,13 +1,13 @@
 # Hockeyhype
 
-Tabeller, resultat och spelarstatistik för ungdomshockey i region Öst och Syd (U13–U20, pojkar och flickor), hämtat från [stats.swehockey.se](https://stats.swehockey.se).
+Tabeller, resultat och spelarstatistik för ungdomshockey i region Öst, Syd och Väst (U13–U20, pojkar och flickor), hämtat från [stats.swehockey.se](https://stats.swehockey.se).
 
 Sidan är `index.html`. Datan ligger i `data/` och laddas av sidan när den öppnas:
 
 - `data/index.json`: vilka säsonger och distrikt som finns, och när de uppdaterades
 - `data/<säsong>/<distrikt>.json`: alla grupper (serier) i ett distrikt, t.ex. `data/2026-27/stockholm.json`
 
-Distrikten i säsong 2026-27 är Stockholm, Uppland, Södermanland och Region Öst (U18- och U20-serierna, som spelas på regionnivå) i region Öst, och Skåne, Småland, Västergötland, Göteborg, Östergötland, Bohuslän-Dal och Region Syd i region Syd. Sidan laddar bara den valda regionens filer (`region` per distrikt i `data/index.json`). Säsong 2025-26 innehåller bara Stockholm och uppdateras inte längre.
+Distrikten i säsong 2026-27 är Stockholm, Uppland, Södermanland och Region Öst (U18- och U20-serierna, som spelas på regionnivå) i region Öst, och Skåne, Småland, Västergötland, Göteborg, Östergötland, Bohuslän-Dal och Region Syd i region Syd, och Dalarna, Gästrikland, Värmland, Örebro och Region Väst i region Väst. Sidan laddar bara den valda regionens filer (`region` per distrikt i `data/index.json`). Säsong 2025-26 innehåller bara Stockholm och uppdateras inte längre.
 
 ## Daglig uppdatering
 

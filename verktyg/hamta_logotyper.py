@@ -2,6 +2,8 @@
 
     python verktyg/hamta_logotyper.py              # alla distrikt i DISTRIKTSIDOR
     python verktyg/hamta_logotyper.py Skane Smaland
+    python verktyg/hamta_logotyper.py --alla Dalarna Varmland   # alla klubbar, även utan lag i datan
+                                                                # (ny region innan datan är hämtad)
 
 Bara klubbar som har ett lag i säsongens data tas med (matchas som på sidan: lagBas/klubbForLag i
 index.html). Nya loggor skalas ner till 48x48 (PNG, genomskinlig kant) och sparas i logos/, och
@@ -18,7 +20,8 @@ ImageFile.LOAD_TRUNCATED_IMAGES = True  # några av swehockeys bilder är avkort
 
 # Distriktens klubbsidor på swehockey (sökvägen efter /District/)
 DISTRIKTSIDOR = ["Stockholm", "Uppland", "Sodermanland", "Gotland",
-                 "Skane", "Smaland", "Vastergotland", "Goteborg", "Ostergotland", "BohuslanDals", "Blekinge"]
+                 "Skane", "Smaland", "Vastergotland", "Goteborg", "Ostergotland", "BohuslanDals", "Blekinge",
+                 "Dalarna", "Gastrikland", "Halsingland", "Varmland", "Vastmanland", "Orebro"]
 FARGORD = re.compile(r"\s+(?:\d+|blå|vit|röd|svart|gul|grön|orange|lila|rosa|grå)$")
 
 
@@ -75,7 +78,8 @@ def skala(data):
 
 
 def main():
-    distrikt = sys.argv[1:] or DISTRIKTSIDOR
+    alla_klubbar = "--alla" in sys.argv
+    distrikt = [a for a in sys.argv[1:] if a != "--alla"] or DISTRIKTSIDOR
     _, grupper = hockeydata.las_sasong(hockeydata.las_index()["senaste"])
     lagnamn = {r[1] for g in grupper for r in (g.get("tabell") or []) + (g.get("spelare") or [])}
 
@@ -97,7 +101,7 @@ def main():
             print(f"{d}: kunde inte läsas ({e})")
     # Klubbar med minst ett lag i datan, som inte redan har en logga
     alla = list(logotyper) + [k for k in kandidater if k not in logotyper]
-    anvanda = {klubb(l, alla) for l in lagnamn} - {None}
+    anvanda = ({klubb(l, alla) for l in lagnamn} | (set(kandidater) if alla_klubbar else set())) - {None}
     nya = sorted(k for k in anvanda if k not in logotyper and k in kandidater)
     for namn in nya:
         try:

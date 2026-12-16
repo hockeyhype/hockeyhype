@@ -24,7 +24,13 @@ DISTRIKT = {
     "Göteborg": {"region": "Syd", "id": "22190"},
     "Östergötland": {"region": "Syd", "id": "21224"},
     "Bohuslän-Dal": {"region": "Syd", "id": "22175"},
-    "Blekinge": {"region": "Syd", "id": "22125"},  # bara DM från tidigare säsonger 2026-27 - lagen spelar i Skåne/Småland
+    "Blekinge": {"region": "Syd", "id": "22125"},
+    "Dalarna": {"region": "Väst", "id": "21663"},
+    "Gästrikland": {"region": "Väst", "id": "21815"},
+    "Hälsingland": {"region": "Väst", "id": "22065"},
+    "Värmland": {"region": "Väst", "id": "22024"},
+    "Västmanland": {"region": "Väst", "id": "21846"},
+    "Örebro": {"region": "Väst", "id": "21690"},  # bara DM från tidigare säsonger 2026-27 - lagen spelar i Skåne/Småland
 }
 # Serier som ligger under regionen och inte under något distrikt, men som hör till region Öst
 REGIONSERIER = {"Öst": ["21274", "21271", "22243", "22242", "21267", "21742", "21741"]}
@@ -35,6 +41,7 @@ REGIONLIGOR = {
     # Syd: U18 Ettan/Div 1, Regional och Div 2, U20 Div 1 och U16 Regional Pojk. Menyns "U20 Regional"
     # pekar på en äldre säsong (J20) och är inte med.
     "Syd": {"U18H": ["22497", "22558", "22536"], "U20H": ["21566"], "U16P": ["21144"]},
+    "Väst": {"U18H": ["21555", "22267"], "U20H": ["21552", "21053"], "U16P": ["21235"], "U16F": ["21546"]},
 }
 # Yngsta åldern som tas med, och åldrar utan spelarstatistik på swehockey (bara tabell och schema)
 YNGST = 13
