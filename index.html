@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Tabeller, resultat och spelarstatistik för ungdomshockey i Stockholm, Uppland och Södermanland (U13–U20, pojkar och flickor). Uppdateras löpande från stats.swehockey.se.">
+<meta name="description" content="Tabeller, resultat och spelarstatistik för ungdomshockey i region Öst och Syd (U13–U20, pojkar och flickor). Uppdateras löpande från stats.swehockey.se.">
 <meta property="og:title" content="Hockeyhype">
-<meta property="og:description" content="Tabeller, resultat och spelarstatistik för ungdomshockey i Stockholm, Uppland och Södermanland (U13–U20, pojkar och flickor). Uppdateras löpande från stats.swehockey.se.">
+<meta property="og:description" content="Tabeller, resultat och spelarstatistik för ungdomshockey i region Öst och Syd (U13–U20, pojkar och flickor). Uppdateras löpande från stats.swehockey.se.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hockeyhype.se/">
 <meta property="og:image" content="https://hockeyhype.se/og.png">
@@ -1337,7 +1337,7 @@ function seasonData(){
   }
   return s._statusVy;
 }
-const KATEGORI_NAMN = { U13P:'Pojkar 13 år', U14P:'Pojkar 14 år', U14F:'Flickor 14 år', U15P:'Pojkar 15 år', U16P:'Pojkar 16 år', U16F:'Flickor 16 år', U18H:'Herrjuniorer 18 år', U20H:'Herrjuniorer 20 år' };
+const KATEGORI_NAMN = { U13P:'Pojkar 13 år', U13F:'Flickor 13 år', U14P:'Pojkar 14 år', U14F:'Flickor 14 år', U15P:'Pojkar 15 år', U15F:'Flickor 15 år', U16P:'Pojkar 16 år', U16F:'Flickor 16 år', U18H:'Herrjuniorer 18 år', U20H:'Herrjuniorer 20 år' };
 // Det en serie kan hittas pa i sokrutan: namnet, aldersklassen ("U16", "flickor") och distriktet
 // ("Uppland", "regional" for serierna som spanner over hela regionen).
 function serieSokText(g){
@@ -1403,7 +1403,7 @@ async function laddaSasong(sasong){
 function kategoriChipClass(kat){
   if (kat === 'U13P') return 'chip-u13';
   if (kat === 'U14P') return 'chip-u14';
-  if (kat === 'U14F' || kat === 'U16F') return 'chip-f';
+  if (/^U\d\dF$/.test(kat)) return 'chip-f'; // alla flickklasser
   if (kat === 'U15P') return 'chip-u15';
   if (kat === 'U16P') return 'chip-u16';
   if (kat === 'U20H') return 'chip-u20';

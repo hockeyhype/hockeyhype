@@ -15,7 +15,7 @@ import argparse, datetime, html, os, re, unicodedata
 import hockeydata
 
 BAS = "https://hockeyhype.se"
-OMRADE = "Stockholm, Uppland och Södermanland"
+OMRADE = "region Öst och Syd"
 KATEGORIER = hockeydata.KATEGORIER
 MANADER = ["jan", "feb", "mar", "apr", "maj", "jun", "jul", "aug", "sep", "okt", "nov", "dec"]
 e = html.escape
@@ -90,7 +90,7 @@ tr.markerad td{background:var(--thead-bg);}
 .tom{color:var(--text-faint);font-style:italic;padding:10px 14px;margin:0;}
 .chip{font-family:"Oswald",sans-serif;font-size:12px;font-weight:600;padding:1px 7px;border-radius:5px;color:#fff;margin-right:6px;}
 .c-U15P{background:var(--u15);} .c-U16P{background:var(--u16);} .c-U18H{background:var(--u18);}
-.c-U14P{background:#2F6B4F;} .c-U14F,.c-U16F{background:#6B3A8E;}
+.c-U14P{background:#2F6B4F;} .c-U13F,.c-U14F,.c-U15F,.c-U16F{background:#6B3A8E;}
 .c-U13P{background:#1F6B78;} .c-U20H{background:#A04A12;}
 .not{color:var(--text-faint);font-size:14px;margin:14px 0 0;}
 .lista{columns:2 220px;column-gap:24px;margin:0;padding:12px 14px;list-style:none;}

@@ -908,6 +908,923 @@
      "endast_tabell": false
     }
    ]
+  },
+  "Skåne": {
+   "region": "Syd",
+   "grupper": [
+    {
+     "id": "22405",
+     "serie": "U18H DM Grundserie",
+     "kategori": "U18H",
+     "endast_tabell": false
+    },
+    {
+     "id": "21601",
+     "serie": "U16P Forsättningsserie A",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "21602",
+     "serie": "U16P Fortsättningsserie B",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "21603",
+     "serie": "U16P Fortsättningsserie C",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "21600",
+     "serie": "U16P Grundserie 1",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "21604",
+     "serie": "U16P Grundserie 2",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "21605",
+     "serie": "U16P Grundserie 3",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "22370",
+     "serie": "U16P DM Grundserie 1",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "22371",
+     "serie": "U16P DM Grundserie 2",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "22372",
+     "serie": "U16P DM Grundserie 3",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "22500",
+     "serie": "U16P DM Slutspel A",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "22501",
+     "serie": "U16P DM slutspel B",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "21634",
+     "serie": "Förkval inför kvalserie till U16 RS",
+     "kategori": "U15P",
+     "endast_tabell": false
+    },
+    {
+     "id": "21606",
+     "serie": "U15P Fortsättningsserie A",
+     "kategori": "U15P",
+     "endast_tabell": false
+    },
+    {
+     "id": "21607",
+     "serie": "U15P Fortsättningsserie B",
+     "kategori": "U15P",
+     "endast_tabell": false
+    },
+    {
+     "id": "21608",
+     "serie": "U15P Fortsättningsserie C",
+     "kategori": "U15P",
+     "endast_tabell": false
+    },
+    {
+     "id": "21609",
+     "serie": "U15P Grundserie 1",
+     "kategori": "U15P",
+     "endast_tabell": false
+    },
+    {
+     "id": "21610",
+     "serie": "U15P Grundserie 2",
+     "kategori": "U15P",
+     "endast_tabell": false
+    },
+    {
+     "id": "21611",
+     "serie": "U15P Grundserie 3",
+     "kategori": "U15P",
+     "endast_tabell": false
+    },
+    {
+     "id": "22385",
+     "serie": "U15F DM Grundserie",
+     "kategori": "U15F",
+     "endast_tabell": false
+    },
+    {
+     "id": "21612",
+     "serie": "U14P Fortsättningsserie A",
+     "kategori": "U14P",
+     "endast_tabell": true
+    },
+    {
+     "id": "21613",
+     "serie": "U14P Fortsättningsserie B",
+     "kategori": "U14P",
+     "endast_tabell": true
+    },
+    {
+     "id": "21614",
+     "serie": "U14P Fortsättningsserie C",
+     "kategori": "U14P",
+     "endast_tabell": true
+    },
+    {
+     "id": "21615",
+     "serie": "U14P Fortsättningsserie D",
+     "kategori": "U14P",
+     "endast_tabell": true
+    },
+    {
+     "id": "21616",
+     "serie": "U14P Grundserie 1",
+     "kategori": "U14P",
+     "endast_tabell": true
+    },
+    {
+     "id": "21617",
+     "serie": "U14P Grundserie 2",
+     "kategori": "U14P",
+     "endast_tabell": true
+    },
+    {
+     "id": "21618",
+     "serie": "U14P Grundserie 3",
+     "kategori": "U14P",
+     "endast_tabell": true
+    },
+    {
+     "id": "21619",
+     "serie": "U14P Grundserie 4",
+     "kategori": "U14P",
+     "endast_tabell": true
+    },
+    {
+     "id": "21620",
+     "serie": "U13P Fortsättningsserie A",
+     "kategori": "U13P",
+     "endast_tabell": true
+    },
+    {
+     "id": "21621",
+     "serie": "U13P Fortsättningsserie B",
+     "kategori": "U13P",
+     "endast_tabell": true
+    },
+    {
+     "id": "21622",
+     "serie": "U13P Fortsättningsserie C",
+     "kategori": "U13P",
+     "endast_tabell": true
+    },
+    {
+     "id": "21623",
+     "serie": "U13P Fortsättningsserie D",
+     "kategori": "U13P",
+     "endast_tabell": true
+    },
+    {
+     "id": "21624",
+     "serie": "U13P Grundserie 1",
+     "kategori": "U13P",
+     "endast_tabell": true
+    },
+    {
+     "id": "21625",
+     "serie": "U13P Grundserie 2",
+     "kategori": "U13P",
+     "endast_tabell": true
+    },
+    {
+     "id": "21626",
+     "serie": "U13P Grundserie 3",
+     "kategori": "U13P",
+     "endast_tabell": true
+    },
+    {
+     "id": "21627",
+     "serie": "U13P Grundserie 4",
+     "kategori": "U13P",
+     "endast_tabell": true
+    }
+   ]
+  },
+  "Småland": {
+   "region": "Syd",
+   "grupper": [
+    {
+     "id": "20996",
+     "serie": "U16 DM",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "22328",
+     "serie": "U16 DM Final",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "22323",
+     "serie": "U16 DM Kvartsfinalpool A",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "22324",
+     "serie": "U16 DM Kvartsfinalpool B",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "22325",
+     "serie": "U16 DM Kvartsfinalpool C",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "22326",
+     "serie": "U16 DM Semifinalpool A",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "22327",
+     "serie": "U16 DM Semifinalpool B",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "21709",
+     "serie": "U16P Division 1 A",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "21710",
+     "serie": "U16P Division 1 B",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "21711",
+     "serie": "U16P Division 1 C",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "21712",
+     "serie": "U16P Division 1 slutspel",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "21713",
+     "serie": "U16P Division 1A forts.",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "21714",
+     "serie": "U16P Division 1B forts.",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "22612",
+     "serie": "U16 DM Flickor Småland",
+     "kategori": "U16F",
+     "endast_tabell": false
+    },
+    {
+     "id": "22009",
+     "serie": "U16 Flickor Div. 1 Småland",
+     "kategori": "U16F",
+     "endast_tabell": false
+    },
+    {
+     "id": "22258",
+     "serie": "U16 Flickor Småland",
+     "kategori": "U16F",
+     "endast_tabell": false
+    },
+    {
+     "id": "20995",
+     "serie": "U15 DM",
+     "kategori": "U15P",
+     "endast_tabell": false
+    },
+    {
+     "id": "22311",
+     "serie": "U15 DM Final",
+     "kategori": "U15P",
+     "endast_tabell": false
+    },
+    {
+     "id": "22307",
+     "serie": "U15 DM Kvartsfinalpool A",
+     "kategori": "U15P",
+     "endast_tabell": false
+    },
+    {
+     "id": "22308",
+     "serie": "U15 DM Kvartsfinalpool B",
+     "kategori": "U15P",
+     "endast_tabell": false
+    },
+    {
+     "id": "22309",
+     "serie": "U15 DM Semifinalpool A",
+     "kategori": "U15P",
+     "endast_tabell": false
+    },
+    {
+     "id": "22310",
+     "serie": "U15 DM Semifinalpool B",
+     "kategori": "U15P",
+     "endast_tabell": false
+    },
+    {
+     "id": "21736",
+     "serie": "Förkval inför kvalserie till U16 Regional Syd 2027/2028",
+     "kategori": "U15P",
+     "endast_tabell": false
+    },
+    {
+     "id": "22562",
+     "serie": "U15P Division 1 forts. A",
+     "kategori": "U15P",
+     "endast_tabell": false
+    },
+    {
+     "id": "22563",
+     "serie": "U15P Division 1 forts. B",
+     "kategori": "U15P",
+     "endast_tabell": false
+    },
+    {
+     "id": "22564",
+     "serie": "U15P Division 1 forts. C",
+     "kategori": "U15P",
+     "endast_tabell": false
+    },
+    {
+     "id": "22565",
+     "serie": "U15P Division 1 Slutspel",
+     "kategori": "U15P",
+     "endast_tabell": false
+    },
+    {
+     "id": "21715",
+     "serie": "U15P Division 1A",
+     "kategori": "U15P",
+     "endast_tabell": false
+    },
+    {
+     "id": "21716",
+     "serie": "U15P Division 1B",
+     "kategori": "U15P",
+     "endast_tabell": false
+    },
+    {
+     "id": "21717",
+     "serie": "U15P Division 1C",
+     "kategori": "U15P",
+     "endast_tabell": false
+    },
+    {
+     "id": "21718",
+     "serie": "U15P Division 1D",
+     "kategori": "U15P",
+     "endast_tabell": false
+    },
+    {
+     "id": "20994",
+     "serie": "U14 DM",
+     "kategori": "U14P",
+     "endast_tabell": true
+    },
+    {
+     "id": "22322",
+     "serie": "U14 DM Final",
+     "kategori": "U14P",
+     "endast_tabell": true
+    },
+    {
+     "id": "22317",
+     "serie": "U14 DM Kvartsfinalpool A",
+     "kategori": "U14P",
+     "endast_tabell": true
+    },
+    {
+     "id": "22318",
+     "serie": "U14 DM Kvartsfinalpool B",
+     "kategori": "U14P",
+     "endast_tabell": true
+    },
+    {
+     "id": "22319",
+     "serie": "U14 DM Kvartsfinalpool C",
+     "kategori": "U14P",
+     "endast_tabell": true
+    },
+    {
+     "id": "22320",
+     "serie": "U14 DM Semifinalpool A",
+     "kategori": "U14P",
+     "endast_tabell": true
+    },
+    {
+     "id": "22321",
+     "serie": "U14 DM Semifinalpool B",
+     "kategori": "U14P",
+     "endast_tabell": true
+    },
+    {
+     "id": "22419",
+     "serie": "U14P Division 1 forts. A",
+     "kategori": "U14P",
+     "endast_tabell": true
+    },
+    {
+     "id": "22420",
+     "serie": "U14P Division 1 forts. B",
+     "kategori": "U14P",
+     "endast_tabell": true
+    },
+    {
+     "id": "22421",
+     "serie": "U14P Division 1 forts. C",
+     "kategori": "U14P",
+     "endast_tabell": true
+    },
+    {
+     "id": "22418",
+     "serie": "U14P Division 1 Slutspel",
+     "kategori": "U14P",
+     "endast_tabell": true
+    },
+    {
+     "id": "21727",
+     "serie": "U14P Division 1A",
+     "kategori": "U14P",
+     "endast_tabell": true
+    },
+    {
+     "id": "21728",
+     "serie": "U14P Division 1B",
+     "kategori": "U14P",
+     "endast_tabell": true
+    },
+    {
+     "id": "21729",
+     "serie": "U14P Division 1C",
+     "kategori": "U14P",
+     "endast_tabell": true
+    },
+    {
+     "id": "21730",
+     "serie": "U14P Division 1D",
+     "kategori": "U14P",
+     "endast_tabell": true
+    },
+    {
+     "id": "21731",
+     "serie": "U14P Division 2",
+     "kategori": "U14P",
+     "endast_tabell": true
+    },
+    {
+     "id": "22611",
+     "serie": "U14 DM Flickor Småland",
+     "kategori": "U14F",
+     "endast_tabell": true
+    },
+    {
+     "id": "22010",
+     "serie": "U14 Flickor Småland",
+     "kategori": "U14F",
+     "endast_tabell": true
+    },
+    {
+     "id": "20989",
+     "serie": "U13 DM",
+     "kategori": "U13P",
+     "endast_tabell": true
+    },
+    {
+     "id": "22306",
+     "serie": "U13 DM Final",
+     "kategori": "U13P",
+     "endast_tabell": true
+    },
+    {
+     "id": "22300",
+     "serie": "U13 DM Kvartsfinalpool A",
+     "kategori": "U13P",
+     "endast_tabell": true
+    },
+    {
+     "id": "22301",
+     "serie": "U13 DM Kvartsfinalpool B",
+     "kategori": "U13P",
+     "endast_tabell": true
+    },
+    {
+     "id": "22302",
+     "serie": "U13 DM Kvartsfinalpool C",
+     "kategori": "U13P",
+     "endast_tabell": true
+    },
+    {
+     "id": "22303",
+     "serie": "U13 DM Kvartsfinalpool D",
+     "kategori": "U13P",
+     "endast_tabell": true
+    },
+    {
+     "id": "22304",
+     "serie": "U13 DM Semifinalpool A",
+     "kategori": "U13P",
+     "endast_tabell": true
+    },
+    {
+     "id": "22305",
+     "serie": "U13 DM Semifinalpool B",
+     "kategori": "U13P",
+     "endast_tabell": true
+    },
+    {
+     "id": "21732",
+     "serie": "U13P Division 1A",
+     "kategori": "U13P",
+     "endast_tabell": true
+    },
+    {
+     "id": "21733",
+     "serie": "U13P Division 1B",
+     "kategori": "U13P",
+     "endast_tabell": true
+    },
+    {
+     "id": "21734",
+     "serie": "U13P Division 1C",
+     "kategori": "U13P",
+     "endast_tabell": true
+    },
+    {
+     "id": "21735",
+     "serie": "U13P Division 2",
+     "kategori": "U13P",
+     "endast_tabell": true
+    }
+   ]
+  },
+  "Västergötland": {
+   "region": "Syd",
+   "grupper": [
+    {
+     "id": "21296",
+     "serie": "U16P Västergötland",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "20981",
+     "serie": "U16P DM",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "22406",
+     "serie": "U16 P DM Grupp A",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "22347",
+     "serie": "U16 P DM Grupp B",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "22477",
+     "serie": "U16 P DM Placering 1-4",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "21298",
+     "serie": "U16 - U13F Västergötland",
+     "kategori": "U16F",
+     "endast_tabell": false
+    },
+    {
+     "id": "21299",
+     "serie": "U16-U13F DM Västergötland",
+     "kategori": "U16F",
+     "endast_tabell": false
+    },
+    {
+     "id": "21297",
+     "serie": "U15P Västergötland",
+     "kategori": "U15P",
+     "endast_tabell": false
+    },
+    {
+     "id": "21582",
+     "serie": "U14P Västergötland",
+     "kategori": "U14P",
+     "endast_tabell": true
+    },
+    {
+     "id": "21554",
+     "serie": "U13P Västergötland",
+     "kategori": "U13P",
+     "endast_tabell": true
+    }
+   ]
+  },
+  "Göteborg": {
+   "region": "Syd",
+   "grupper": [
+    {
+     "id": "22496",
+     "serie": "U16 DM Finalspel",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "22172",
+     "serie": "U16 DM Grupp A",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "22173",
+     "serie": "U16 DM Grupp B",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "22174",
+     "serie": "U16 DM Grupp C",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "21834",
+     "serie": "U16 P Division 1 Blå",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "21835",
+     "serie": "U16 P Division 1 Vit",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "21836",
+     "serie": "U16 P Division 2 Blå",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "21838",
+     "serie": "U16 P Division 2 Blå/Vit",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "21837",
+     "serie": "U16 P Division 2 Vit",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "21839",
+     "serie": "U14 P Blå",
+     "kategori": "U14P",
+     "endast_tabell": true
+    },
+    {
+     "id": "21840",
+     "serie": "U14 P Vit",
+     "kategori": "U14P",
+     "endast_tabell": true
+    },
+    {
+     "id": "21862",
+     "serie": "U13 P Blå",
+     "kategori": "U13P",
+     "endast_tabell": true
+    },
+    {
+     "id": "21863",
+     "serie": "U13 P Vit",
+     "kategori": "U13P",
+     "endast_tabell": true
+    }
+   ]
+  },
+  "Östergötland": {
+   "region": "Syd",
+   "grupper": [
+    {
+     "id": "21915",
+     "serie": "U16P ÖG",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "21938",
+     "serie": "U13P ÖG",
+     "kategori": "U13P",
+     "endast_tabell": true
+    },
+    {
+     "id": "21937",
+     "serie": "U14P ÖG",
+     "kategori": "U14P",
+     "endast_tabell": true
+    }
+   ]
+  },
+  "Bohuslän-Dal": {
+   "region": "Syd",
+   "grupper": [
+    {
+     "id": "22175",
+     "serie": "DM U16 Grundserie",
+     "kategori": "U16P",
+     "endast_tabell": false
+    }
+   ]
+  },
+  "Region Syd": {
+   "region": "Syd",
+   "grupper": [
+    {
+     "id": "22497",
+     "serie": "U18 Ettan Herr Vår",
+     "kategori": "U18H",
+     "endast_tabell": false
+    },
+    {
+     "id": "21225",
+     "serie": "U18 Herr Division 1 A",
+     "kategori": "U18H",
+     "endast_tabell": false
+    },
+    {
+     "id": "22498",
+     "serie": "U18 Herr Division 1 A Vår",
+     "kategori": "U18H",
+     "endast_tabell": false
+    },
+    {
+     "id": "21226",
+     "serie": "U18 Herr Division 1 B",
+     "kategori": "U18H",
+     "endast_tabell": false
+    },
+    {
+     "id": "22499",
+     "serie": "U18 Herr Division 1 B Vår",
+     "kategori": "U18H",
+     "endast_tabell": false
+    },
+    {
+     "id": "21227",
+     "serie": "U18 Herr Division 1 C",
+     "kategori": "U18H",
+     "endast_tabell": false
+    },
+    {
+     "id": "21182",
+     "serie": "U18 Herr Regional Syd",
+     "kategori": "U18H",
+     "endast_tabell": false
+    },
+    {
+     "id": "22182",
+     "serie": "U18 Herr Regional Syd forts.",
+     "kategori": "U18H",
+     "endast_tabell": false
+    },
+    {
+     "id": "22451",
+     "serie": "U18 Herr Regional Syd PlayIn",
+     "kategori": "U18H",
+     "endast_tabell": false
+    },
+    {
+     "id": "22181",
+     "serie": "U18 Herr Regional Syd Topp 6",
+     "kategori": "U18H",
+     "endast_tabell": false
+    },
+    {
+     "id": "22558",
+     "serie": "U18 Herr Regional Syd Vår",
+     "kategori": "U18H",
+     "endast_tabell": false
+    },
+    {
+     "id": "21562",
+     "serie": "U18 Herr Division 2 Syd A",
+     "kategori": "U18H",
+     "endast_tabell": false
+    },
+    {
+     "id": "22536",
+     "serie": "U18 Herr Division 2 Syd A Vår",
+     "kategori": "U18H",
+     "endast_tabell": false
+    },
+    {
+     "id": "21563",
+     "serie": "U18 Herr Division 2 Syd B",
+     "kategori": "U18H",
+     "endast_tabell": false
+    },
+    {
+     "id": "22537",
+     "serie": "U18 Herr Division 2 Syd B Vår",
+     "kategori": "U18H",
+     "endast_tabell": false
+    },
+    {
+     "id": "21564",
+     "serie": "U18 Herr Division 2 Syd C",
+     "kategori": "U18H",
+     "endast_tabell": false
+    },
+    {
+     "id": "22538",
+     "serie": "U18 Herr Division 2 Syd C Vår",
+     "kategori": "U18H",
+     "endast_tabell": false
+    },
+    {
+     "id": "21565",
+     "serie": "U18 Herr Division 2 Syd D",
+     "kategori": "U18H",
+     "endast_tabell": false
+    },
+    {
+     "id": "22539",
+     "serie": "U18 Herr Division 2 Syd D Vår",
+     "kategori": "U18H",
+     "endast_tabell": false
+    },
+    {
+     "id": "21566",
+     "serie": "U20 Herr Division 1 Syd A",
+     "kategori": "U20H",
+     "endast_tabell": false
+    },
+    {
+     "id": "21567",
+     "serie": "U20 Herr Division 1 Syd B",
+     "kategori": "U20H",
+     "endast_tabell": false
+    },
+    {
+     "id": "21568",
+     "serie": "U20 Herr Division 1 Syd C",
+     "kategori": "U20H",
+     "endast_tabell": false
+    },
+    {
+     "id": "21144",
+     "serie": "U16 Regional Pojk Syd",
+     "kategori": "U16P",
+     "endast_tabell": false
+    }
+   ]
   }
  }
 }

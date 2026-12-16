@@ -18,12 +18,24 @@ DISTRIKT = {
     "Uppland": {"region": "Öst", "id": "22022"},
     "Södermanland": {"region": "Öst", "id": "22017"},
     "Gotland": {"region": "Öst", "id": "11256"},  # inga egna ungdomsserier 2026-27 - lagen spelar i Stockholm
+    "Skåne": {"region": "Syd", "id": "22405"},
+    "Småland": {"region": "Syd", "id": "20996"},
+    "Västergötland": {"region": "Syd", "id": "20981"},
+    "Göteborg": {"region": "Syd", "id": "22190"},
+    "Östergötland": {"region": "Syd", "id": "21224"},
+    "Bohuslän-Dal": {"region": "Syd", "id": "22175"},
+    "Blekinge": {"region": "Syd", "id": "22125"},  # bara DM från tidigare säsonger 2026-27 - lagen spelar i Skåne/Småland
 }
 # Serier som ligger under regionen och inte under något distrikt, men som hör till region Öst
 REGIONSERIER = {"Öst": ["21274", "21271", "22243", "22242", "21267", "21742", "21741"]}
 # Regionens juniorligor per åldersklass (U18/U20 Div 1 och Regional i regionmenyn). Varje ligas sida
 # listar ligans alla grupper - nya grupper där läggs till av sig själva. Byts ut när säsongen byts.
-REGIONLIGOR = {"Öst": {"U18H": ["21274", "22243"], "U20H": ["22447", "22446"]}}
+REGIONLIGOR = {
+    "Öst": {"U18H": ["21274", "22243"], "U20H": ["22447", "22446"]},
+    # Syd: U18 Ettan/Div 1, Regional och Div 2, U20 Div 1 och U16 Regional Pojk. Menyns "U20 Regional"
+    # pekar på en äldre säsong (J20) och är inte med.
+    "Syd": {"U18H": ["22497", "22558", "22536"], "U20H": ["21566"], "U16P": ["21144"]},
+}
 # Yngsta åldern som tas med, och åldrar utan spelarstatistik på swehockey (bara tabell och schema)
 YNGST = 13
 ENDAST_TABELL = ("U13", "U14")
@@ -34,8 +46,20 @@ SKIPPA = re.compile(r"cup|trophy|games|träning|preseas|camp|turnering|poolspel|
 
 
 def kategori(namn):
+    """Som _kategori, men serier som heter "Flickor" är flickserier, och U18 och U20 (juniorer) är
+    annars alltid herr."""
+    k = _kategori(namn)
+    if k and k[-1] == "P" and re.search(r"flick", namn, re.I):
+        return f"{k[:3]}F"
+    return f"{k[:3]}H" if k and k[-1] == "P" and int(k[1:3]) >= 17 else k
+
+
+def _kategori(namn):
     """'U15P Blå Grupp 1' -> U15P, 'U16 P Södermanland' -> U16P, 'F14 ...' -> U14F, 'U14' -> U14P."""
     n = namn.replace("\xa0", " ")
+    m = re.match(r"\s*U\s?(\d{2})\s?-\s?U?\s?\d{2}\s?F\b", n)  # 'U16 - U13F': flickor, äldsta åldern
+    if m:
+        return f"U{m.group(1)}F"
     m = re.match(r"\s*U\s?(\d{2})\s?([PF])\b", n) or re.match(r"\s*U\s?(\d{2})\b()", n)
     if m:
         return f"U{m.group(1)}{m.group(2) or 'P'}"
@@ -58,6 +82,8 @@ def lankar(t):
 def distriktsmeny(did):
     """Distriktets ligor: rullgardinslistan på distriktets sidor (säsongslistan hoppas över)."""
     t = swehockey.get(f"/ScheduleAndResults/Overview/{did}")
+    if "<option" not in t:  # vissa distrikt länkas till en ren schemasida
+        t = swehockey.get(f"/ScheduleAndResults/Schedule/{did}")
     meny = []
     for gid, namn in re.findall(r'<option[^>]*value="/ScheduleAndResults/\w+/(\d+)"[^>]*>([^<]*)</option>', t):
         namn = text(namn)

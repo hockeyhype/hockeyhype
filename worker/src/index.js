@@ -156,7 +156,12 @@ export async function bevaka(env, nu = new Date(), hamtaFn = hamta) {
   // 1) Seriernas liveöversikter: id (redan före nedsläpp), ställning, perioder och status för alla
   //    seriens matcher i ett anrop. Serier med bara matcher utan satt tid läses var tionde minut.
   const sedda = new Set();
-  for (const serie of [...new Set(aktiva.map(m => m.serie))]) {
+  // Fler aktiva serier an anropen racker till (en helg med flera regioner): borja pa ett nytt stalle
+  // i listan varje minut, sa att alla serier uppdateras med jamna mellanrum i stallet for att de
+  // sista i listan aldrig hinns med
+  const serierAktiva = [...new Set(aktiva.map(m => m.serie))];
+  const forsta = serierAktiva.length > MAX_ANROP ? (nuMin * MAX_ANROP) % serierAktiva.length : 0;
+  for (const serie of serierAktiva.slice(forsta).concat(serierAktiva.slice(0, forsta))) {
     if (anrop >= MAX_ANROP) break;
     const baraUtanTid = aktiva.filter(m => m.serie === serie).every(m => m.tid.endsWith('00:00'));
     if (baraUtanTid && !tioMinuter) continue;
