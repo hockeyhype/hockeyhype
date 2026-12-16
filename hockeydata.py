@@ -1,6 +1,7 @@
 """Läser och skriver sidans data: en JSON-fil per säsong och distrikt, plus en innehållsförteckning.
 
-    data/index.json                    {"senaste": "2026-27", "sasonger": {"2026-27": {"uppdaterad", "distrikt": [...]}}}
+    data/index.json                    {"senaste": "2026-27", "sasonger": {"2026-27": {"uppdaterad", "distrikt": [
+                                           {"namn", "fil", "grupper", "region", "ids"}, ...]}}}
     data/<säsong>/<distrikt>.json      {"distrikt": "Stockholm", "grupper": [...]}
 
 Varje grupp: {"id", "serie", "kategori", "distrikt", "uppdaterad", "endast_tabell",
@@ -51,6 +52,15 @@ def skriv_livekandidater(sasong, grupper, mapp=MAPP):
                    "matcher": sorted(matcher, key=lambda m: m["tid"])}, f, ensure_ascii=False, separators=(",", ":"))
 
 
+def distriktens_regioner():
+    """{distrikt: region} ur serier.json (sidan laddar bara den valda regionens filer)."""
+    fil = os.path.join(os.path.dirname(os.path.abspath(__file__)), "serier.json")
+    try:
+        return {d: v.get("region", "Öst") for d, v in json.load(open(fil, encoding="utf8"))["distrikt"].items()}
+    except (OSError, ValueError, KeyError):
+        return {}
+
+
 def spara_sasong(sasong, uppdaterad, grupper, mapp=MAPP):
     """Skriver en fil per distrikt (i den ordning distrikten först förekommer) och uppdaterar index.json."""
     ordning = []
@@ -58,13 +68,15 @@ def spara_sasong(sasong, uppdaterad, grupper, mapp=MAPP):
         if g["distrikt"] not in ordning:
             ordning.append(g["distrikt"])
     os.makedirs(os.path.join(mapp, sasong), exist_ok=True)
-    distrikt = []
+    distrikt, regioner = [], distriktens_regioner()
     for d in ordning:
         gs = [g for g in grupper if g["distrikt"] == d]
         fil = filnamn(d)
         with open(os.path.join(mapp, sasong, fil), "w", encoding="utf8", newline="\n") as f:
             json.dump({"distrikt": d, "grupper": gs}, f, ensure_ascii=False, separators=(",", ":"))
-        distrikt.append({"namn": d, "fil": fil, "grupper": len(gs)})
+        # ids: seriernas id, sa att en lank till en serie i en annan region kan byta region
+        distrikt.append({"namn": d, "fil": fil, "grupper": len(gs), "region": regioner.get(d, "Öst"),
+                         "ids": [g["id"] for g in gs]})
     skriv_livekandidater(sasong, grupper, mapp)
     index = las_index(mapp)
     # tid = klockslaget for korningen (svensk tid - GitHub-korningen har TZ=Europe/Stockholm)

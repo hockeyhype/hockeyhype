@@ -219,6 +219,12 @@ button{font:inherit;color:inherit;}
 .tillbaka-knapp[hidden]{display:none;}
 .tillbaka-knapp + .brand{margin-right:auto;}
 .topbar-info{display:none;} /* visas bara pa mobil, se @media nedan */
+.region-val{font:inherit;font-weight:700;color:var(--text);background:transparent;border:0;padding:0 2px;cursor:pointer;
+  -webkit-appearance:none;appearance:none;padding-right:14px;
+  background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);
+  background-position:right 5px top 55%,right 1px top 55%;background-size:4px 4px;background-repeat:no-repeat;}
+.region-val:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px;}
+.region-val option{color:#000;}
 .tillbaka-knapp svg{width:22px;height:22px;}
 .brand{display:flex;align-items:baseline;gap:10px;cursor:pointer;border-radius:10px;transition:opacity .15s;}
 .brand:hover{opacity:.85;}
@@ -1036,7 +1042,7 @@ body.vy-match .mv-flikar{position:sticky;top:calc(var(--topbar-h, 77px) - 1px);z
       <input id="searchInput" type="text" placeholder="Sök spelare, lag eller serie&hellip;" autocomplete="off">
       <button class="clear-btn" id="clearSearchBtn" type="button" aria-label="Rensa sökning" title="Rensa sökning">✕</button>
     </div>
-    <div class="topbar-tag" title="Data hämtad från Svenska Ishockeyförbundets statistiksida, allmänt tillgänglig.">Ungdomshockey i region Öst<br>källa: stats.swehockey.se</div>
+    <div class="topbar-tag" id="topbarTag" title="Data hämtad från Svenska Ishockeyförbundets statistiksida, allmänt tillgänglig.">Ungdomshockey i region Öst<br>källa: stats.swehockey.se</div>
     <div class="season-tabs" id="seasonTabs"></div>
   </div>
 
@@ -1341,17 +1347,58 @@ function serieSokText(g){
 const KATEGORI_ORDNING = Object.keys(KATEGORI_NAMN);
 function kategoriOrdning(kat){ const i = KATEGORI_ORDNING.indexOf(kat); return i < 0 ? 99 : i; }
 // Laddar en sasongs alla distriktsfiler (en gang). Grupperna sorteras pa kategori, sedan distrikt.
+// ---- Regioner: sidan laddar bara den valda regionens filer (index.json anger region per distriktsfil) ----
+const REGION_NYCKEL = 'hockeyhype_region';
+let valdRegion = (() => { try { return localStorage.getItem(REGION_NYCKEL) || ''; } catch (e) { return ''; } })();
+const distriktRegion = d => d.region || 'Öst';
+function regionerFor(sasong){
+  const info = DATAINDEX && DATAINDEX.sasonger[sasong];
+  return [...new Set(((info && info.distrikt) || []).map(distriktRegion))];
+}
+function aktivRegion(sasong){
+  const r = regionerFor(sasong || currentSeason || seasonList()[0]);
+  return r.includes(valdRegion) ? valdRegion : r.includes('Öst') ? 'Öst' : r[0];
+}
+// Regionen en serie hor till (for lankar till serier, lag och matcher i en annan region)
+function regionForSerie(id, sasong){
+  const info = DATAINDEX && DATAINDEX.sasonger[sasong || seasonList()[0]];
+  const d = info && info.distrikt.find(x => (x.ids || []).includes(String(id)));
+  return d ? distriktRegion(d) : null;
+}
+function regionValHtml(){
+  const regioner = regionerFor(currentSeason || seasonList()[0]);
+  if (regioner.length < 2) return '';
+  const vald = aktivRegion();
+  return `<select class="region-val" aria-label="Välj region">${regioner.map(r =>
+    `<option value="${esc(r)}"${r === vald ? ' selected' : ''}>Region ${esc(r)}</option>`).join('')}</select>`;
+}
+async function bytRegion(region, spara = true){
+  if (region === aktivRegion()) return;
+  valdRegion = region;
+  if (spara) { try { localStorage.setItem(REGION_NYCKEL, region); } catch (e) {} }
+  await laddaSasong(currentSeason);
+  for (const k in slagarCache) delete slagarCache[k];
+  fokusLag = fokusSerie = fokusKategori = fokusMatch = fokusSpelare = null;
+  resetFilters();
+  bytVy('tabell');
+  renderAll();
+  scrollTo(0, 0);
+}
+document.addEventListener('change', e => {
+  if (e.target.classList && e.target.classList.contains('region-val')) bytRegion(e.target.value);
+});
 async function laddaSasong(sasong){
-  if (RAW[sasong]) return;
+  const region = aktivRegion(sasong);
+  if (RAW[sasong] && RAW[sasong].region === region) return;
   const info = DATAINDEX.sasonger[sasong];
-  const filer = await Promise.all(info.distrikt.map(d =>
+  const filer = await Promise.all(info.distrikt.filter(d => distriktRegion(d) === region).map(d =>
     fetch(`data/${sasong}/${d.fil}?v=${info.uppdaterad}${info.tid ? '-' + info.tid.replace(':', '') : ''}`).then(r => { if (!r.ok) throw new Error(d.fil); return r.json(); })));
   const grupper = filer.flatMap(f => f.grupper);
   grupper.forEach((g, i) => g._ordning = i);
   // Inom varje kategori kommer serier som har spelat matcher forst - ospelade DM- och kvalgrupper sist
   const ospelad = g => (g.tabell || []).some(r => r[2] > 0) ? 0 : 1;
   grupper.sort((a, b) => kategoriOrdning(a.kategori) - kategoriOrdning(b.kategori) || ospelad(a) - ospelad(b) || a._ordning - b._ordning);
-  RAW[sasong] = { uppdaterad:info.uppdaterad, tid:info.tid || '', distrikt:info.distrikt.map(d => d.namn), grupper };
+  RAW[sasong] = { region, uppdaterad:info.uppdaterad, tid:info.tid || '', distrikt:info.distrikt.filter(d => distriktRegion(d) === region).map(d => d.namn), grupper };
 }
 function kategoriChipClass(kat){
   if (kat === 'U13P') return 'chip-u13';
@@ -4224,7 +4271,11 @@ function renderAll(){
   document.getElementById('updatedNote').textContent = `Senast uppdaterad: ${seasonData().uppdaterad}${RAW[currentSeason] && RAW[currentSeason].tid ? ' kl ' + RAW[currentSeason].tid : ''}`;
   document.getElementById('bottomBarFooter').textContent = `Uppdaterad ${formatDatumKort(seasonData().uppdaterad)} · Källa: Swehockey`;
   const tid = (RAW[currentSeason] && RAW[currentSeason].tid) || '';
-  document.getElementById('topbarInfo').innerHTML = `Uppdaterad <b>${formatDatumKort(seasonData().uppdaterad)}${tid ? ' ' + tid : ''}</b><br>Källa: Swehockey`;
+  const val = regionValHtml();
+  document.getElementById('topbarInfo').innerHTML = val
+    ? `${val}<br>Uppd. <b>${formatDatumKort(seasonData().uppdaterad)}${tid ? ' ' + tid : ''}</b> · Swehockey`
+    : `Uppdaterad <b>${formatDatumKort(seasonData().uppdaterad)}${tid ? ' ' + tid : ''}</b><br>Källa: Swehockey`;
+  document.getElementById('topbarTag').innerHTML = `Ungdomshockey i ${val || 'region ' + esc(aktivRegion())}<br>källa: stats.swehockey.se`;
   syncTopbarHeight();
 }
 
@@ -4248,11 +4299,11 @@ function tillstand(){
     excluded:[...excluded], excludedSeries:[...excludedSeries], excludedKategori:[...excludedKategori],
     excludedDistrikt:[...excludedDistrikt], excludedStatus: excludedStatus ? [...excludedStatus] : null,
     excludedFodelsear:[...excludedFodelsear], excludedPosition:[...excludedPosition],
-    search, sortKey, sortDir, fokusMatch, fokusSpelare };
+    search, sortKey, sortDir, fokusMatch, fokusSpelare, region: aktivRegion() };
 }
 function navNyckel(s){
   // Serie-vyn visar den serie som filtren pekar ut - byte av serie ar ocksa ett nytt steg
-  return JSON.stringify([s.season, s.view, s.fokusLag, s.fokusSerie, s.view === 'lagoversikt' ? s.fokusKategori : null,
+  return JSON.stringify([s.region, s.season, s.view, s.fokusLag, s.fokusSerie, s.view === 'lagoversikt' ? s.fokusKategori : null,
     s.view === 'serie' ? [s.excludedSeries, s.excludedKategori] : null, s.view === 'match' ? s.fokusMatch : null,
     s.view === 'spelaren' ? s.fokusSpelare : null]);
 }
@@ -4315,7 +4366,7 @@ function tillampaAdress(){
   if (vy === 'match' && delar.length >= 5) return oppnaMatch({ serie: delar[1], datum: delar[2], hemma: delar[3], borta: delar[4] });
   if (vy === 'spelaren' && delar[1]) return oppnaSpelare(delar[1], delar[2] && delar[2] !== '-' ? delar[2] : '', delar[3] || '');
   if (vy === 'laget' && id && lagNamn) return oppnaLagOversikt(lagNamn, id);
-  const g = id && seasonData().grupper.find(x => x.id === id);
+  const g = id && seasonDataAlla().grupper.find(x => x.id === id); // aven avslutade serier (lankar fran serie-sidorna)
   if (vy === 'serie' && g) return filtreraPaSerie(g);
   if (vy === 'lag' && g && lagNamn) return filtreraPaLag(lagNamn, g.serie);
   bytVy(['lag', 'spelare', 'malvakt', 'kalender'].includes(vy) ? vy : 'tabell');
@@ -4323,7 +4374,8 @@ function tillampaAdress(){
 }
 window.addEventListener('popstate', async e => {
   const s = e.state;
-  if (!s || !s.hockeyhype) { await laddaSasong(sasongIAdress() || seasonList()[0]); tillampaAdress(); return; }
+  if (!s || !s.hockeyhype) { await forberedAdress(); tillampaAdress(); return; }
+  if (s.region && s.region !== aktivRegion(s.season)) valdRegion = s.region;
   await laddaSasong(s.season);
   aterstaller = true;
   const tillbakaTillKalender = s.view === 'kalender' && currentView !== 'kalender' && kalSparadScroll != null && !kalScrollaTillNu;
@@ -4348,6 +4400,16 @@ window.addEventListener('popstate', async e => {
 });
 
 // Sasongen som adressen pekar pa (#2025-26/...), om nagon
+// En adress till en serie, ett lag eller en match i en annan region: byt region (utan att spara valet)
+async function forberedAdress(){
+  const sasong = sasongIAdress() || seasonList()[0];
+  const delar = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+  if (delar[0] === sasong) delar.shift();
+  const id = ['serie', 'lag', 'laget', 'match'].includes(delar[0]) ? delar[1] : null;
+  const region = id && regionForSerie(id, sasong);
+  if (region && region !== aktivRegion(sasong)) valdRegion = region;
+  await laddaSasong(sasong);
+}
 function sasongIAdress(){
   const forsta = location.hash.replace(/^#\/?/, '').split('/')[0];
   return VISA_SASONGSVAL && DATAINDEX && DATAINDEX.sasonger[forsta] ? forsta : null;
@@ -4428,7 +4490,7 @@ function startaLive(){
   const laddar = document.getElementById('laddar');
   try {
     DATAINDEX = await fetch('data/index.json?v=' + Date.now()).then(r => { if (!r.ok) throw new Error('index'); return r.json(); });
-    await laddaSasong(sasongIAdress() || seasonList()[0]);
+    await forberedAdress();
   } catch (e) {
     laddar.innerHTML = '<div class="big">Kunde inte ladda datan</div>Försök ladda om sidan om en stund.';
     return;
