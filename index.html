@@ -641,6 +641,10 @@ tr.favorit-lag-rad td{background:var(--accent-soft);}
 .mv-info{margin-top:10px;text-align:center;font-size:12px;color:var(--text-muted);}
 .mv-flikar{display:flex;gap:4px;margin-bottom:14px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;box-shadow:inset 0 -1px 0 var(--border);}
 .mv-flikar::-webkit-scrollbar{display:none;}
+/* Matchsidan: ingen vy-meny, och flikraden ligger kvar under huvudet nar man scrollar */
+body.vy-match .rail, body.vy-match .summary-bar{display:none;}
+body.vy-match .layout{grid-template-columns:minmax(0,1fr);}
+body.vy-match .mv-flikar{position:sticky;top:calc(var(--topbar-h, 77px) - 1px);z-index:20;background:var(--bg);}
 .mv-flikar button{flex:none;display:inline-flex;align-items:center;gap:6px;background:none;border:0;border-bottom:3px solid transparent;padding:9px 12px;
   font-family:"Karla";font-size:13.5px;font-weight:700;color:var(--text-muted);cursor:pointer;}
 .mv-flikar button:hover{color:var(--text);}
@@ -709,6 +713,15 @@ tr.favorit-lag-rad td{background:var(--accent-soft);}
 .lu-namn{overflow-wrap:anywhere;line-height:1.25;}
 .lu-extra{position:absolute;top:4px;right:5px;display:flex;gap:4px;align-items:center;}
 .lu-pt{font-size:10px;font-weight:700;color:var(--accent);}
+.lu-ar{margin-left:5px;font-size:10.5px;font-weight:500;color:var(--text-faint);white-space:nowrap;}
+/* Statistik: poang och utvisningar per lag i matchen */
+.ms-topp{width:100%;border-collapse:collapse;font-size:13px;min-width:0;}
+.ms-topp th, .ms-topp td{padding:6px 4px;border-top:1px solid var(--border);text-align:right;white-space:nowrap;}
+.ms-topp thead th{border-top:0;font-size:11px;color:var(--text-faint);font-weight:700;}
+.ms-topp th:first-child, .ms-topp td:first-child{text-align:left;white-space:normal;width:100%;}
+.ms-topp td b{font-family:"Oswald";font-weight:600;}
+.ms-topp-lag{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px;margin:12px 0 4px;}
+.ms-topp-lag:first-of-type{margin-top:0;}
 .lu-utv{font-size:9.5px;font-weight:700;padding:0 4px;border-radius:3px;background:var(--u18-soft);color:var(--u18);}
 .lu-tranare{padding-top:8px;border-top:1px solid var(--border);font-size:12px;color:var(--text-muted);}
 .lu-domare{grid-column:1 / -1;font-size:12px;color:var(--text-muted);margin-bottom:6px;}
@@ -2128,6 +2141,9 @@ function renderTable(){
   document.getElementById('lagOversiktSection').hidden = currentView !== 'lagoversikt';
   document.getElementById('matchSection').hidden = currentView !== 'match';
   document.getElementById('summaryStats').hidden = currentView === 'kalender' || currentView === 'lagoversikt' || currentView === 'match'; // siffrorna sager inget har
+  // Matchsidan: vy-menyn doljs (tillbaka-knappen och loggan tar en harifran) och matchens flikrad
+  // fastnar overst i stallet
+  document.body.classList.toggle('vy-match', currentView === 'match');
   if (currentView === 'tabell') { renderStandings(); return; }
   if (currentView === 'kalender') { renderKalender(); return; }
   if (currentView === 'serie') { renderSerieVy(); return; }
@@ -2685,9 +2701,20 @@ function hamtaKalenderLage(){
 }
 let kalenderLage = hamtaKalenderLage();
 // Kommande eller spelade matcher i kalendern (sparas i webblasaren), och hur manga spelade som visas
-let kalenderTid = (() => { try { return localStorage.getItem('hockeyhype_kalendertid') || 'kommande'; } catch(e){ return 'kommande'; } })();
+// Kalendern ar en lista: spelade matcher ovanfor (scrolla uppat), kommande nedanfor. Nar man kommer
+// till kalendern (eller byter mellan serier/lag) scrollas listan till narmast kommande matcher - inte
+// vid omritningar under tiden (livestallningen ritar om kalendern var 30:e sekund).
 const KAL_SPELADE_STEG = 40;
 let kalSpeladeGrans = KAL_SPELADE_STEG;
+let kalScrollaTillNu = true;
+let kalSparadScroll = null; // var man var i kalendern nar man klickade sig vidare (for bakat-knappen)
+function kalStickyHojd(){
+  // Det som ligger fast overst: huvudet, pa mobil aven vy-valen, pa dator summeringsraden
+  let h = document.querySelector('.topbar').getBoundingClientRect().height;
+  if (matchMedia('(max-width:860px)').matches) h += document.getElementById('rail').offsetHeight;
+  else { const sb = document.querySelector('.summary-bar'); if (sb && sb.offsetHeight) h += sb.offsetHeight; }
+  return h + 18;
+}
 function renderKalender(){
   const el = document.getElementById('kalenderSection');
   el.innerHTML = '';
@@ -2705,23 +2732,16 @@ function renderKalender(){
   head.className = 'kal-head';
   head.innerHTML = `<h2>${vyIkon('kalender')}Kalender</h2><div class="kal-lage" role="tablist">
       <button type="button" data-lage="serier" class="${lage === 'serier' ? 'active' : ''}">${vyIkon('serie')}Favoritserier (${favoriter.length})</button>
-      <button type="button" data-lage="lag" class="${lage === 'lag' ? 'active' : ''}">${vyIkon('lag')}Favoritlag (${lagFavoriter.length})</button></div>
-    <div class="kal-lage" role="tablist">
-      <button type="button" data-tid="kommande" class="${kalenderTid === 'kommande' ? 'active' : ''}">Kommande</button>
-      <button type="button" data-tid="spelade" class="${kalenderTid === 'spelade' ? 'active' : ''}">Spelade</button></div>`;
+      <button type="button" data-lage="lag" class="${lage === 'lag' ? 'active' : ''}">${vyIkon('lag')}Favoritlag (${lagFavoriter.length})</button></div>`;
   head.querySelectorAll('[data-lage]').forEach(b => b.addEventListener('click', () => {
     kalenderLage = b.dataset.lage;
     try { localStorage.setItem('hockeyhype_kalenderlage', kalenderLage); } catch(e){}
+    kalSpeladeGrans = KAL_SPELADE_STEG; kalScrollaTillNu = true;
     renderKalender();
   }));
-  head.querySelectorAll('[data-tid]').forEach(b => b.addEventListener('click', () => {
-    kalenderTid = b.dataset.tid;
-    kalSpeladeGrans = KAL_SPELADE_STEG;
-    try { localStorage.setItem('hockeyhype_kalendertid', kalenderTid); } catch(e){}
-    renderKalender();
-  }));
-  const spelade = kalenderTid === 'spelade';
-  const lista = g => (g.matcher && (spelade ? g.matcher.spelade : g.matcher.kommande)) || [];
+  // Varje post far med om matchen ar spelad (raderna ser olika ut: spelad har resultat, kommande arena pa plats 3)
+  const lista = g => ((g.matcher && g.matcher.spelade) || []).map(m => [m, true])
+    .concat(((g.matcher && g.matcher.kommande) || []).map(m => [m, false]));
   el.appendChild(head);
 
   const tom = (rubrik, text) => {
@@ -2744,7 +2764,7 @@ function renderKalender(){
       b.addEventListener('click', () => filtreraPaSerie(g));
       favs.appendChild(b);
     });
-    poster = favoriter.flatMap(g => lista(g).map(m => ({ g, m })));
+    poster = favoriter.flatMap(g => lista(g).map(([m, spelad]) => ({ g, m, spelad })));
   } else {
     if (!lagFavoriter.length) return tom('Inga favoritlag ännu',
       `Öppna ett lag (tryck på laget i en tabell eller i ${vyIkon('lag')}Lag-vyn) och tryck på stjärnan ☆ vid lagets namn, så samlas lagets matcher här.`);
@@ -2758,31 +2778,48 @@ function renderKalender(){
       b.title = `Öppna ${f.lag} ${f.kategori}`;
       b.addEventListener('click', () => oppnaLagOversikt(f.lag, f.kategori));
       favs.appendChild(b);
-      f.grupper.forEach(g => lista(g).forEach(m => {
+      f.grupper.forEach(g => lista(g).forEach(([m, spelad]) => {
         if (!f.namn.has(m[1]) && !f.namn.has(m[2])) return;
         const nyckel = g.id + '|' + m.join('|'); // tva favoritlag som moter varandra = en match
         if (sedda.has(nyckel)) return;
         sedda.add(nyckel);
-        poster.push({ g, m });
+        poster.push({ g, m, spelad });
       }));
     });
   }
   el.appendChild(favs);
 
   const idag = isoDatum(new Date());
-  // Kommande: fran i dag och framat. Spelade: senaste forst, KAL_SPELADE_STEG at gangen.
-  const allaMatcher = poster
-    .filter(({ m }) => spelade || String(m[0]).slice(0, 10) >= idag)
-    .filter(({ g, m }) => !search || matchesSearch(m[1]) || matchesSearch(m[2]) || matchesSearch(g.serie))
-    .sort((a, b) => (spelade ? -1 : 1) * String(a.m[0]).localeCompare(String(b.m[0])) || a.g.serie.localeCompare(b.g.serie, 'sv'));
-  const matcher = spelade ? allaMatcher.slice(0, kalSpeladeGrans) : allaMatcher;
+  // En lista i tidsordning: spelade (de senaste KAL_SPELADE_STEG, fler med knappen overst) och sedan
+  // kommande fran i dag och framat. Ospelade matcher fran tidigare dagar (strukna/ej rapporterade) visas inte.
+  const sok = ({ g, m }) => !search || matchesSearch(m[1]) || matchesSearch(m[2]) || matchesSearch(g.serie);
+  const iOrdning = (a, b) => String(a.m[0]).localeCompare(String(b.m[0])) || a.g.serie.localeCompare(b.g.serie, 'sv');
+  const allaSpelade = poster.filter(p => p.spelad).filter(sok).sort(iOrdning);
+  const kommande = poster.filter(p => !p.spelad && String(p.m[0]).slice(0, 10) >= idag).filter(sok).sort(iOrdning);
+  const doldaSpelade = Math.max(0, allaSpelade.length - kalSpeladeGrans);
+  const matcher = allaSpelade.slice(doldaSpelade).concat(kommande);
 
-  if (!matcher.length) return tom(spelade ? 'Inga spelade matcher' : 'Inga kommande matcher', search ? `Inga ${spelade ? 'spelade' : 'kommande'} matcher matchar sökningen.`
-    : spelade ? `Dina ${lage === 'serier' ? 'favoritserier' : 'favoritlag'} har inte spelat några matcher ännu den här säsongen.`
-    : `Det finns inga kommande matcher inlagda för dina ${lage === 'serier' ? 'favoritserier' : 'favoritlag'} just nu.`);
+  if (!matcher.length) return tom('Inga matcher', search ? 'Inga matcher matchar sökningen.'
+    : `Det finns inga matcher inlagda för dina ${lage === 'serier' ? 'favoritserier' : 'favoritlag'} just nu.`);
 
-  let dag = null, dagEl = null;
-  matcher.forEach(({ g, m }) => {
+  if (doldaSpelade) {
+    const fler = document.createElement('button');
+    fler.type = 'button'; fler.className = 'kal-fler kal-fler-tidigare';
+    fler.textContent = `Visa tidigare matcher (${doldaSpelade} till)`;
+    fler.addEventListener('click', () => {
+      // Behall det man tittar pa pa samma plats nar de tidigare matcherna laggs till ovanfor
+      const ankare = el.querySelector('.kal-dag');
+      const fore = ankare ? ankare.getBoundingClientRect().top : 0, nyckel = ankare && ankare.dataset.dag;
+      kalSpeladeGrans += KAL_SPELADE_STEG; renderKalender();
+      const efter = nyckel && el.querySelector(`.kal-dag[data-dag="${nyckel}"]`);
+      if (efter) scrollTo(0, scrollY + efter.getBoundingClientRect().top - fore);
+    });
+    el.appendChild(fler);
+  }
+
+  let dag = null, dagEl = null, forstaKommande = null;
+  matcher.forEach(({ g, m, spelad }) => {
+    const spelade = spelad;
     const [datumTid, hemma, borta] = m;
     const arena = spelade ? m[5] : m[3];
     const [datum, tid] = String(datumTid).split(' ');
@@ -2790,9 +2827,12 @@ function renderKalender(){
       dag = datum;
       dagEl = document.createElement('section');
       dagEl.className = 'kal-dag';
+      dagEl.dataset.dag = datum;
       dagEl.innerHTML = `<h3>${kalenderDag(datum)}</h3>`;
       el.appendChild(dagEl);
     }
+    // Startlaget: dagen med narmast kommande match (i dag om det finns matcher kvar i dag)
+    if (!forstaKommande && (!spelade || datum >= idag)) forstaKommande = dagEl;
     const rad = document.createElement('div');
     rad.className = 'kal-rad';
     const harTid = tid && tid !== '00:00';
@@ -2816,12 +2856,18 @@ function renderKalender(){
     rad.querySelector('.kal-serie').addEventListener('click', e => { e.stopPropagation(); filtreraPaSerie(g); });
     dagEl.appendChild(rad);
   });
-  if (spelade && allaMatcher.length > matcher.length) {
-    const fler = document.createElement('button');
-    fler.type = 'button'; fler.className = 'kal-fler';
-    fler.textContent = `Visa fler (${allaMatcher.length - matcher.length} till)`;
-    fler.addEventListener('click', () => { kalSpeladeGrans += KAL_SPELADE_STEG; renderKalender(); });
-    el.appendChild(fler);
+  if (!kommande.length) el.insertAdjacentHTML('beforeend', `<div class="empty-hint kal-slut">${search ? 'Inga kommande matcher matchar sökningen.'
+    : `Inga kommande matcher inlagda för dina ${lage === 'serier' ? 'favoritserier' : 'favoritlag'} just nu.`}</div>`);
+  if (kalScrollaTillNu) {
+    // Luft under listan nar fa kommande matcher aterstar, sa att de anda kan hamna overst
+    kalScrollaTillNu = false;
+    const mal = forstaKommande || el.lastElementChild;
+    if (forstaKommande) {
+      const behov = innerHeight - kalStickyHojd();
+      const kvar = el.getBoundingClientRect().bottom - forstaKommande.getBoundingClientRect().top;
+      el.style.paddingBottom = kvar < behov ? (behov - kvar) + 'px' : '';
+    } else el.style.paddingBottom = '';
+    requestAnimationFrame(() => scrollTo(0, Math.max(0, scrollY + mal.getBoundingClientRect().top - kalStickyHojd())));
   }
   updateSummary(matcher.length, 0);
 }
@@ -3122,7 +3168,16 @@ function renderMatchVy(){
       b.innerHTML = vyIkon(ikon, 'mv-flik-ikon') + (kort && kort !== namn
         ? `<span class="mv-flik-lang">${esc(namn)}</span><span class="mv-flik-kort">${esc(kort)}</span>` : esc(namn));
       b.className = k === matchFlik ? 'active' : '';
-      b.addEventListener('click', () => { matchFlik = k; matchFlikManuell = true; renderMatchVy(); });
+      b.addEventListener('click', () => {
+        // Har man scrollat sa att flikraden fastnat overst borjar den nya fliken fran borjan
+        const fast = nav.getBoundingClientRect().top <= parseFloat(getComputedStyle(nav).top) + 1;
+        matchFlik = k; matchFlikManuell = true; renderMatchVy();
+        if (fast) {
+          const ny = document.querySelector('#matchSection .mv-flikar');
+          const head = document.querySelector('#matchSection .mv-head');
+          if (ny && head) scrollTo(0, scrollY + head.getBoundingClientRect().bottom - parseFloat(getComputedStyle(ny).top));
+        }
+      });
       nav.appendChild(b);
     });
     el.appendChild(nav);
@@ -3140,7 +3195,7 @@ function renderMatchVy(){
   innehall.className = 'mv-innehall';
   if (matchFlik === 'handelser') innehall.appendChild(byggHandelser(d, f));
   else if (matchFlik === 'statistik') innehall.appendChild(byggMatchStatistik(d, f));
-  else if (matchFlik === 'uppstallning') innehall.appendChild(byggUppstallning(d, f));
+  else if (matchFlik === 'uppstallning') innehall.appendChild(byggUppstallning(d, f, g));
   else innehall.appendChild(byggInforMatch(g, f, spelad));
   el.appendChild(innehall);
 }
@@ -3242,6 +3297,37 @@ function byggMatchStatistik(d, f){
     wrap.appendChild(per);
   }
 
+  // Poang och utvisningar per lag i matchen (spelare med minst ett mal, en assist eller en utvisning),
+  // hemmalaget forst
+  const spelarStat = { h: new Map(), b: new Map() };
+  const post = (sida, p) => {
+    if (!p || !spelarStat[sida]) return null;
+    const k = p.nr + '|' + p.namn;
+    if (!spelarStat[sida].has(k)) spelarStat[sida].set(k, { p, m: 0, a: 0, utv: 0 });
+    return spelarStat[sida].get(k);
+  };
+  (d.handelser || []).forEach(e => {
+    if (e.typ === 'mal') {
+      const s = post(e.lag, e.spelare); if (s) s.m++;
+      (e.assist || []).forEach(a => { const x = post(e.lag, a); if (x) x.a++; });
+    } else if (e.typ === 'utv') {
+      const s = post(e.lag, e.spelare); if (s) s.utv += e.min || 0;
+    }
+  });
+  const toppLag = ['h', 'b'].filter(s => spelarStat[s].size);
+  if (toppLag.length) {
+    const k = document.createElement('div');
+    k.className = 'mv-kort';
+    k.innerHTML = '<h3>Poäng och utvisningar</h3>' + toppLag.map(s => {
+      const rader = [...spelarStat[s].values()].sort((x, y) => (y.m + y.a) - (x.m + x.a) || y.m - x.m || y.utv - x.utv || x.p.nr - y.p.nr);
+      const lag = s === 'h' ? f.hemma : f.borta;
+      return `<div class="ms-topp-lag">${lagLogoHtml(lag)}<span>${esc(lag)}</span></div>
+        <table class="ms-topp"><thead><tr><th>Spelare</th><th title="Mål">M</th><th title="Assist">A</th><th title="Poäng">P</th><th title="Utvisningsminuter">UTV</th></tr></thead>
+        <tbody>${rader.map(r => `<tr><td>${spelareHtml(r.p)}</td><td>${r.m}</td><td>${r.a}</td><td><b>${r.m + r.a}</b></td><td>${r.utv ? r.utv + ' min' : '–'}</td></tr>`).join('')}</tbody></table>`;
+    }).join('');
+    wrap.appendChild(k);
+  }
+
   // Malvakterna
   const mv = ['h', 'b'].filter(s => (d.lag[s].malvakter || []).length);
   if (mv.length) {
@@ -3256,9 +3342,29 @@ function byggMatchStatistik(d, f){
   return wrap;
 }
 
-function byggUppstallning(d, f){
+// Fodelsearet for en spelare i en laguppstallning, fran sasongens spelar- och malvaktsstatistik for
+// laget i aldersklassen. Uppstallningen kan ha fler fornamn an statistiken ("Dahlman, Albin Birger"
+// mot "Dahlman, Albin"), sa: helt namn, sedan efternamn + forsta fornamnet, sist nummer + efternamn.
+function fodelsearSlagare(lag, kat){
+  const namn = new Set(lagetsNamn(lag, kat).concat([lag]));
+  const norm = s => String(s || '').toLowerCase().replace(/\s+/g, ' ').trim();
+  const kort = s => { const [efter, fore = ''] = norm(s).split(','); return efter.trim() + ',' + fore.trim().split(' ')[0]; };
+  const efternamn = s => norm(s).split(',')[0].trim();
+  const hel = new Map(), forsta = new Map(), nummer = new Map();
+  const lagg = (m, k, ar) => { if (!ar) return; m.set(k, m.has(k) && m.get(k) !== ar ? null : ar); }; // tvetydigt = inget
+  seasonDataAlla().grupper.filter(g => g.kategori === kat).forEach(g => {
+    (g.spelare || []).forEach(r => { if (!namn.has(r[1])) return;
+      lagg(hel, norm(r[0]), r[3]); lagg(forsta, kort(r[0]), r[3]);
+      if (r[9] != null) lagg(nummer, r[9] + '|' + efternamn(r[0]), r[3]); });
+    (g.malvakter || []).forEach(r => { if (!namn.has(r[1])) return; lagg(hel, norm(r[0]), r[2]); lagg(forsta, kort(r[0]), r[2]); });
+  });
+  return p => (p && (hel.get(norm(p.namn)) || forsta.get(kort(p.namn)) || nummer.get(p.nr + '|' + efternamn(p.namn)))) || '';
+}
+
+function byggUppstallning(d, f, g){
   const wrap = document.createElement('div');
   wrap.className = 'mv-uppstallning';
+  const fodd = g ? { h: fodelsearSlagare(f.hemma, g.kategori), b: fodelsearSlagare(f.borta, g.kategori) } : null;
   // Mal och assist (och utvisningsminuter) i matchen per spelare (lag + nummer)
   const poang = {}, utvMin = {};
   (d.handelser || []).filter(e => e.typ === 'utv' && e.spelare).forEach(e => {
@@ -3274,7 +3380,8 @@ function byggUppstallning(d, f){
     const pt = poang[sida + '|' + p.nr], um = utvMin[sida + '|' + p.nr];
     const extra = (pt ? `<span class="lu-pt" title="${pt[0]} mål, ${pt[1]} assist">${pt[0]}+${pt[1]}</span>` : '')
       + (um ? `<span class="lu-utv" title="${um} utvisningsminuter">${um} min</span>` : '');
-    return `<span class="lu-plats"><span class="lu-pos">${pos || ''}</span><span class="lu-namn">${spelareHtml(p)}</span>${extra ? `<span class="lu-extra">${extra}</span>` : ''}</span>`;
+    const ar = fodd ? fodd[sida](p) : '';
+    return `<span class="lu-plats"><span class="lu-pos">${pos || ''}</span><span class="lu-namn">${spelareHtml(p)}${ar ? `<span class="lu-ar" title="Födelseår">${esc(String(ar))}</span>` : ''}</span>${extra ? `<span class="lu-extra">${extra}</span>` : ''}</span>`;
   };
   const KEDJA = { '1st Line': '1:a femman', '2nd Line': '2:a femman', '3rd Line': '3:e femman', '4th Line': '4:e femman', '5th Line': '5:e femman' };
   ['h', 'b'].forEach(sida => {
@@ -3486,9 +3593,11 @@ const searchBoxEl = document.getElementById('searchBox');
 // annars skulle listan se osorterad ut om den ardvande nyckeln inte finns pa raderna.
 const VY_DEFAULT_SORT = { spelare:['tp',-1], lag:['tp',-1], malvakt:['svspct',-1], tabell:['tp',-1], serie:['tp',-1] };
 function bytVy(nyVy){
+  if (currentView === 'kalender' && nyVy !== 'kalender') kalSparadScroll = scrollY;
   if (nyVy !== currentView) {
     const [nyckel, riktning] = VY_DEFAULT_SORT[nyVy] || ['tp', -1];
     sortKey = nyckel; sortDir = riktning;
+    if (nyVy === 'kalender') { kalScrollaTillNu = true; kalSpeladeGrans = KAL_SPELADE_STEG; }
   }
   currentView = nyVy;
   radGrans = RAD_STEG;
@@ -3775,7 +3884,8 @@ function syncHistorik(){
 const ARAPP = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 function visaTillbaka(){
   const steg = history.state && history.state.steg || 0;
-  document.getElementById('tillbakaKnapp').hidden = !(ARAPP && steg > 0);
+  // Pa matchsidan doljs vy-menyn, sa dar visas knappen aven i webblasaren
+  document.getElementById('tillbakaKnapp').hidden = !((ARAPP || currentView === 'match') && steg > 0);
 }
 document.getElementById('tillbakaKnapp').addEventListener('click', () => history.back());
 // Oppnar vyn som adressen pekar ut - vid sidladdning och om nagon andrar adressen for hand
@@ -3801,6 +3911,8 @@ window.addEventListener('popstate', async e => {
   if (!s || !s.hockeyhype) { await laddaSasong(sasongIAdress() || seasonList()[0]); tillampaAdress(); return; }
   await laddaSasong(s.season);
   aterstaller = true;
+  const tillbakaTillKalender = s.view === 'kalender' && currentView !== 'kalender' && kalSparadScroll != null && !kalScrollaTillNu;
+  if (currentView === 'kalender' && s.view !== 'kalender') kalSparadScroll = scrollY;
   currentSeason = s.season; currentView = s.view;
   fokusLag = s.fokusLag; fokusSerie = s.fokusSerie; fokusKategori = s.fokusKategori || null; fokusMatch = s.fokusMatch || null;
   excluded = new Set(s.excluded); excludedSeries = new Set(s.excludedSeries);
@@ -3816,6 +3928,7 @@ window.addEventListener('popstate', async e => {
   renderAll();
   aterstaller = false;
   visaTillbaka();
+  if (tillbakaTillKalender) { const y = kalSparadScroll; requestAnimationFrame(() => scrollTo(0, y)); }
 });
 
 // Sasongen som adressen pekar pa (#2025-26/...), om nagon
