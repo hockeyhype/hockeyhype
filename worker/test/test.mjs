@@ -1,7 +1,7 @@
 // Kör: node worker/test/test.mjs   (inga beroenden)
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
-import { tolkaSchema, tolkaMatch, bevaka, tolkaLivevy, tolkaHelMatch } from '../src/index.js';
+import { tolkaSchema, tolkaMatch, bevaka, tolkaLivevy, tolkaHelMatch, regionForBesokare } from '../src/index.js';
 
 const fil = n => readFileSync(new URL(`./fixtures/${n}`, import.meta.url), 'utf8');
 
@@ -130,4 +130,11 @@ assert.deepEqual(hel.handelser.filter(e => e.typ === 'mal').map(e => e.lag), ['b
 assert.deepEqual(hel.lag.h.uppstallning.kedjor[0].spelare.map(p => [p.pos, p.nr]), [['LD', 32], ['RD', 19], ['LW', 11], ['C', 40], ['RW', 6]]);
 assert.equal(tolkaHelMatch(fil('match-klar.html'), '').lag.h.uppstallning, null);
 
+// Besokarens region ur Cloudflares lan
+assert.equal(regionForBesokare({ country: 'SE', regionCode: 'AB' }), 'Öst');
+assert.equal(regionForBesokare({ country: 'SE', regionCode: 'M' }), 'Syd');
+assert.equal(regionForBesokare({ country: 'SE', regionCode: 'SE-BD' }), 'Norr');
+assert.equal(regionForBesokare({ country: 'SE', regionCode: 'W' }), 'Väst');
+assert.equal(regionForBesokare({ country: 'NO', regionCode: '03' }), null);
+assert.equal(regionForBesokare(undefined), null);
 console.log('alla tester ok');

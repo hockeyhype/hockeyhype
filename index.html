@@ -225,6 +225,9 @@ button{font:inherit;color:inherit;}
   background-position:right 5px top 55%,right 1px top 55%;background-size:4px 4px;background-repeat:no-repeat;}
 .region-val:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px;}
 .region-val option{color:#000;}
+select.dropdown-toggle.region-val{width:100%;background-image:none;padding-right:28px;font-weight:600;}
+#fgRegion .dropdown{position:relative;}
+#fgRegion .dropdown::after{content:"▾";position:absolute;right:10px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--text-muted);font-size:12px;}
 .tillbaka-knapp svg{width:22px;height:22px;}
 .brand{display:flex;align-items:baseline;gap:10px;cursor:pointer;border-radius:10px;transition:opacity .15s;}
 .brand:hover{opacity:.85;}
@@ -1068,6 +1071,12 @@ body.vy-match .mv-flikar{position:sticky;top:calc(var(--topbar-h, 77px) - 1px);z
       </button>
       <div id="filterBody">
       <div class="filter-bar">
+      <div class="filter-group" id="fgRegion" hidden>
+        <span class="flabel">Region</span>
+        <div class="dropdown">
+          <select class="dropdown-toggle region-val" id="regionFilter" aria-label="Välj region"></select>
+        </div>
+      </div>
       <div class="filter-group">
         <span class="flabel">Distrikt</span>
         <div class="dropdown" id="ddDistrikt">
@@ -1365,12 +1374,27 @@ function regionForSerie(id, sasong){
   const d = info && info.distrikt.find(x => (x.ids || []).includes(String(id)));
   return d ? distriktRegion(d) : null;
 }
-function regionValHtml(){
+// Regionen ar ett filter (forst i filterraden) - men ett enkelval: bara en region laddas at gangen
+function renderRegionFilter(){
   const regioner = regionerFor(currentSeason || seasonList()[0]);
-  if (regioner.length < 2) return '';
+  const fg = document.getElementById('fgRegion');
+  fg.hidden = regioner.length < 2;
+  if (fg.hidden) return;
   const vald = aktivRegion();
-  return `<select class="region-val" aria-label="Välj region">${regioner.map(r =>
-    `<option value="${esc(r)}"${r === vald ? ' selected' : ''}>Region ${esc(r)}</option>`).join('')}</select>`;
+  document.getElementById('regionFilter').innerHTML = regioner.map(r =>
+    `<option value="${esc(r)}"${r === vald ? ' selected' : ''}>${esc(r)}</option>`).join('');
+}
+// Forvald region utifran besokarens lan (workern svarar med Cloudflares ungefarliga plats, inget
+// sparas). Bara om besokaren inte sjalv valt region, och hogst en kort stund - annars Ost.
+async function gissaRegion(){
+  if (valdRegion) return;
+  try {
+    const styr = new AbortController();
+    const t = setTimeout(() => styr.abort(), 1200);
+    const svar = await fetch('/api/region', { signal: styr.signal, cache: 'no-store' }).then(r => r.ok ? r.json() : null);
+    clearTimeout(t);
+    if (svar && svar.region && !valdRegion) valdRegion = svar.region;
+  } catch (e) {}
 }
 async function bytRegion(region, spara = true){
   if (region === aktivRegion()) return;
@@ -1380,9 +1404,10 @@ async function bytRegion(region, spara = true){
   for (const k in slagarCache) delete slagarCache[k];
   fokusLag = fokusSerie = fokusKategori = fokusMatch = fokusSpelare = null;
   resetFilters();
-  bytVy('tabell');
+  // Som ett filter: samma vy i den nya regionen (sidor for en enskild serie, ett lag, en match
+  // eller en spelare finns inte dar - da blir det Tabell)
+  bytVy(['tabell', 'lag', 'spelare', 'malvakt', 'kalender'].includes(currentView) ? currentView : 'tabell');
   renderAll();
-  scrollTo(0, 0);
 }
 document.addEventListener('change', e => {
   if (e.target.classList && e.target.classList.contains('region-val')) bytRegion(e.target.value);
@@ -4301,11 +4326,9 @@ function renderAll(){
   document.getElementById('updatedNote').textContent = `Senast uppdaterad: ${seasonData().uppdaterad}${RAW[currentSeason] && RAW[currentSeason].tid ? ' kl ' + RAW[currentSeason].tid : ''}`;
   document.getElementById('bottomBarFooter').textContent = `Uppdaterad ${formatDatumKort(seasonData().uppdaterad)} · Källa: Swehockey`;
   const tid = (RAW[currentSeason] && RAW[currentSeason].tid) || '';
-  const val = regionValHtml();
-  document.getElementById('topbarInfo').innerHTML = val
-    ? `${val}<br>Uppd. <b>${formatDatumKort(seasonData().uppdaterad)}${tid ? ' ' + tid : ''}</b> · Swehockey`
-    : `Uppdaterad <b>${formatDatumKort(seasonData().uppdaterad)}${tid ? ' ' + tid : ''}</b><br>Källa: Swehockey`;
-  document.getElementById('topbarTag').innerHTML = `Ungdomshockey i ${val || 'region ' + esc(aktivRegion())}<br>källa: stats.swehockey.se`;
+  document.getElementById('topbarInfo').innerHTML = `Uppdaterad <b>${formatDatumKort(seasonData().uppdaterad)}${tid ? ' ' + tid : ''}</b><br>Källa: Swehockey`;
+  document.getElementById('topbarTag').innerHTML = `Ungdomshockey i region ${esc(aktivRegion())}<br>källa: stats.swehockey.se`;
+  renderRegionFilter();
   syncTopbarHeight();
 }
 
@@ -4519,7 +4542,10 @@ function startaLive(){
 (async function starta(){
   const laddar = document.getElementById('laddar');
   try {
-    DATAINDEX = await fetch('data/index.json?v=' + Date.now()).then(r => { if (!r.ok) throw new Error('index'); return r.json(); });
+    const [index] = await Promise.all([
+      fetch('data/index.json?v=' + Date.now()).then(r => { if (!r.ok) throw new Error('index'); return r.json(); }),
+      gissaRegion()]);
+    DATAINDEX = index;
     await forberedAdress();
   } catch (e) {
     laddar.innerHTML = '<div class="big">Kunde inte ladda datan</div>Försök ladda om sidan om en stund.';

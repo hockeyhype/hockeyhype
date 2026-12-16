@@ -279,6 +279,24 @@ async function svaraMatch(env, id, ctx) {
   }
 }
 
+// Hockeyregion for besokarens lan (ISO 3166-2:SE, utan "SE-"), sa att sidan kan visa ratt region
+// forst. Cloudflare anger ungefarligt lan utifran IP-adressen - inget sparas eller loggas.
+const LAN_TILL_REGION = {
+  AB: 'Öst', C: 'Öst', D: 'Öst', I: 'Öst',
+  E: 'Syd', F: 'Syd', G: 'Syd', H: 'Syd', K: 'Syd', M: 'Syd', N: 'Syd', O: 'Syd',
+  S: 'Väst', T: 'Väst', U: 'Väst', W: 'Väst', X: 'Väst',
+  Y: 'Norr', Z: 'Norr', AC: 'Norr', BD: 'Norr',
+};
+export function regionForBesokare(cf){
+  if (!cf || cf.country !== 'SE') return null;
+  return LAN_TILL_REGION[String(cf.regionCode || '').replace(/^SE-/, '').toUpperCase()] || null;
+}
+function svaraRegion(request){
+  return new Response(JSON.stringify({ region: regionForBesokare(request.cf) }), {
+    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'private, no-store' },
+  });
+}
+
 export default {
   async scheduled(event, env, ctx) {
     ctx.waitUntil(bevaka(env).then(r => console.log('runda', JSON.stringify(r))));
@@ -286,6 +304,7 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === '/api/live') return svaraLive(env);
+    if (url.pathname === '/api/region') return svaraRegion(request);
     const mm = url.pathname.match(/^\/api\/match\/([^/]+)$/);
     if (mm) return svaraMatch(env, mm[1], ctx);
     return new Response('Not found', { status: 404 });
