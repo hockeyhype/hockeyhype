@@ -2871,18 +2871,19 @@ function renderKalender(){
     rad.querySelector('.kal-serie').addEventListener('click', e => { e.stopPropagation(); filtreraPaSerie(g); });
     dagEl.appendChild(rad);
   });
+  // Favoriterna (serie- eller lagknapparna) ligger precis ovanfor narmast kommande matcher - dar
+  // kalendern oppnas - sa att de syns direkt. De scrollar med listan; spelade matcher ligger ovanfor.
+  if (forstaKommande) el.insertBefore(favs, forstaKommande);
+  else el.appendChild(favs);
   if (!kommande.length) el.insertAdjacentHTML('beforeend', `<div class="empty-hint kal-slut">${search ? 'Inga kommande matcher matchar sökningen.'
     : `Inga kommande matcher inlagda för dina ${lage === 'serier' ? 'favoritserier' : 'favoritlag'} just nu.`}</div>`);
   if (kalScrollaTillNu) {
-    // Luft under listan nar fa kommande matcher aterstar, sa att de anda kan hamna overst
     kalScrollaTillNu = false;
-    const mal = forstaKommande || el.lastElementChild;
-    if (forstaKommande) {
-      const behov = innerHeight - kalStickyHojd();
-      const kvar = el.getBoundingClientRect().bottom - forstaKommande.getBoundingClientRect().top;
-      el.style.paddingBottom = kvar < behov ? (behov - kvar) + 'px' : '';
-    } else el.style.paddingBottom = '';
-    requestAnimationFrame(() => scrollTo(0, Math.max(0, scrollY + mal.getBoundingClientRect().top - kalStickyHojd())));
+    // Luft under listan nar fa kommande matcher aterstar, sa att de anda kan hamna overst
+    const behov = innerHeight - kalStickyHojd();
+    const kvar = el.getBoundingClientRect().bottom - favs.getBoundingClientRect().top;
+    el.style.paddingBottom = kvar < behov ? (behov - kvar) + 'px' : '';
+    requestAnimationFrame(() => scrollTo(0, Math.max(0, scrollY + favs.getBoundingClientRect().top - kalStickyHojd())));
   }
   updateSummary(matcher.length, 0);
 }
