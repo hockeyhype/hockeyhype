@@ -646,8 +646,8 @@ tr.favorit-lag-rad td{background:var(--accent-soft);}
 .mv-flikar{display:flex;gap:4px;margin-bottom:14px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;box-shadow:inset 0 -1px 0 var(--border);}
 .mv-flikar::-webkit-scrollbar{display:none;}
 /* Matchsidan: ingen vy-meny, och flikraden ligger kvar under huvudet nar man scrollar */
-body.vy-match .rail, body.vy-match .summary-bar{display:none;}
-body.vy-match .layout{grid-template-columns:minmax(0,1fr);}
+body.vy-detalj .rail, body.vy-detalj .summary-bar{display:none;}
+body.vy-detalj .layout{grid-template-columns:minmax(0,1fr);}
 body.vy-match .mv-flikar{position:sticky;top:calc(var(--topbar-h, 77px) - 1px);z-index:20;background:var(--bg);}
 .mv-flikar button{flex:none;display:inline-flex;align-items:center;gap:6px;background:none;border:0;border-bottom:3px solid transparent;padding:9px 12px;
   font-family:"Karla";font-size:13.5px;font-weight:700;color:var(--text-muted);cursor:pointer;}
@@ -718,6 +718,59 @@ body.vy-match .mv-flikar{position:sticky;top:calc(var(--topbar-h, 77px) - 1px);z
 .lu-extra{position:absolute;top:4px;right:5px;display:flex;gap:4px;align-items:center;}
 .lu-pt{font-size:10px;font-weight:700;color:var(--accent);}
 .lu-ar{margin-left:5px;font-size:10.5px;font-weight:500;color:var(--text-faint);white-space:nowrap;}
+/* Spelarnamn som leder till spelarsidan */
+.spelar-lank{color:inherit;text-decoration:none;cursor:pointer;}
+.spelar-lank:hover{color:var(--accent);text-decoration:underline;text-underline-offset:2px;}
+/* ---------- Spelarsidan ---------- */
+.sp-head{position:relative;overflow:hidden;background:linear-gradient(135deg, var(--surface) 55%, var(--kat-bg, var(--surface-2)));
+  border:1px solid var(--border);border-top:3px solid var(--linje);border-radius:var(--radius);padding:22px 20px;margin-bottom:14px;}
+.sp-bild{position:absolute;right:-24px;top:50%;transform:translateY(-50%);opacity:.14;pointer-events:none;}
+.sp-bild .lag-logo, .sp-bild .lag-logo-fallback{width:180px;height:180px;font-size:56px;}
+.sp-info{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px;}
+.sp-namn{font-family:"Oswald";font-weight:700;font-size:32px;line-height:1.05;}
+.sp-laget{display:inline-flex;align-items:center;gap:8px;background:none;border:0;padding:0;font:inherit;font-weight:700;font-size:15px;color:var(--text);cursor:pointer;}
+.sp-laget:hover span:first-of-type{color:var(--accent);}
+.sp-meta{font-size:13px;font-weight:600;color:var(--text-muted);}
+.sp-fakta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 20px;margin-bottom:14px;}
+.sp-fakta-grid div{display:flex;flex-direction:column;gap:2px;font-size:13px;}
+.sp-fakta-grid span{font-size:11px;color:var(--text-faint);text-transform:uppercase;letter-spacing:.05em;font-weight:700;}
+.sp-rutor{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:8px;}
+.sp-ruta{background:var(--surface-2);border-radius:8px;padding:10px 6px;text-align:center;display:flex;flex-direction:column;gap:2px;}
+.sp-ruta b{font-family:"Oswald";font-size:22px;font-weight:600;}
+.sp-ruta span{font-size:11px;color:var(--text-muted);}
+.sp-rutor-not{font-size:11px;color:var(--text-faint);margin-top:6px;}
+.sp-tabell{padding:14px 0 6px;}
+.sp-tabell h3{padding:0 16px;}
+.sp-rad{display:grid;grid-template-columns:minmax(0,1fr) repeat(var(--sp-kol, 5), 44px) 22px;align-items:center;gap:4px;padding:9px 16px;
+  width:100%;background:none;border:0;border-top:1px solid var(--border);font:inherit;font-size:13px;color:var(--text);text-align:left;}
+.sp-rad > span.num, .sp-th > span:not(:first-child){text-align:right;}
+.sp-th{font-size:11px;font-weight:700;color:var(--text-faint);border-top:0;padding-top:2px;}
+.sp-sasong{padding:6px 16px;font-size:12px;font-weight:700;color:var(--text-muted);background:var(--surface-2);}
+.sp-lagrad{cursor:pointer;}
+.sp-lagrad:hover{background:var(--surface-2);}
+.sp-lagnamn{display:flex;align-items:center;gap:10px;min-width:0;}
+.sp-lagnamn > span{display:flex;flex-direction:column;gap:1px;min-width:0;}
+.sp-lagnamn b{font-weight:700;}
+.sp-lagnamn small, .sp-serierad small{font-size:11.5px;color:var(--text-muted);font-weight:500;}
+.sp-tp{font-weight:700;font-family:"Oswald";}
+.sp-pil{text-align:right;color:var(--text-faint);transition:transform .15s;}
+.sp-lagrad.oppen .sp-pil{transform:rotate(180deg);}
+.sp-serierad{padding:7px 16px 7px 48px;font-size:12.5px;color:var(--text-muted);border-top:1px dashed var(--border);}
+.sp-serierad a{color:var(--text);text-decoration:none;}
+.sp-serierad a:hover{color:var(--accent);text-decoration:underline;}
+.sp-not{margin-top:4px;}
+@media (max-width:640px){
+  .sp-namn{font-size:26px;}
+  .sp-rutor{grid-template-columns:repeat(auto-fit,minmax(54px,1fr));gap:6px;}
+  .sp-ruta{padding:8px 2px;}
+  .sp-ruta b{font-size:19px;}
+  .sp-ruta span{font-size:10px;}
+  .sp-head{padding:18px 16px;}
+  .sp-rad{grid-template-columns:minmax(0,1fr) repeat(var(--sp-kol, 5), 32px) 16px;gap:2px;padding:9px 10px;font-size:12.5px;}
+  .sp-serierad{padding-left:20px;}
+  .sp-tabell h3{padding:0 10px;}
+  .sp-sasong{padding:6px 10px;}
+}
 /* Statistik: poang och utvisningar per lag i matchen */
 .ms-topp{width:100%;border-collapse:collapse;font-size:13px;min-width:0;}
 .ms-topp th, .ms-topp td{padding:6px 4px;border-top:1px solid var(--border);text-align:right;white-space:nowrap;}
@@ -1035,6 +1088,7 @@ body.vy-match .mv-flikar{position:sticky;top:calc(var(--topbar-h, 77px) - 1px);z
       <div id="lagOversiktSection" hidden></div>
       <div id="kalenderSection" hidden></div>
       <div id="matchSection" hidden></div>
+      <div id="spelarSection" hidden></div>
     </main>
   </div>
   <div class="footnote">
@@ -1091,6 +1145,7 @@ let expandedRow = null;
 let fokusLag = null; // vilket lag Lag-vyn (klick pa ett lag) visar just nu
 let fokusSerie = null; // ...och i vilken serie - lagnamn ar bara unika INOM en serie
 let fokusMatch = null; // matchsidan: {serie (id), datum, hemma, borta}
+let fokusSpelare = null; // spelarsidan: {namn (som i statistiken), ar (fodelsear), klubb}
 let fokusKategori = null; // lagets aldersklass i lagoversikten (laget over hela sasongen)
                         // (tva olika lag i tva olika serier kan raka heta t.ex. "AIK")
 
@@ -1214,7 +1269,7 @@ function standardStatus(){
 }
 // Sokningar och serie-/lagsidor galler alla serier oavsett status - annars skulle t.ex. en lank
 // till ett lag i en avslutad serie inte hitta laget
-function statusUndantag(){ return !!search || currentView === 'serie' || currentView === 'lagdetalj' || currentView === 'lagoversikt' || currentView === 'match'; }
+function statusUndantag(){ return !!search || currentView === 'serie' || currentView === 'lagdetalj' || currentView === 'lagoversikt' || currentView === 'match' || currentView === 'spelaren'; }
 function seasonData(){
   const alla = seasonDataAlla();
   const s = RAW[currentSeason];
@@ -1457,7 +1512,7 @@ function renderFilters(){
   radGrans = RAD_STEG; // filtren andrades - borja om med de forsta raderna
   ['fgFodelsear', 'fgPosition'].forEach(id => { document.getElementById(id).hidden = filterDolt(id); });
   // Kalendern visar favoritserierna - filtren behovs inte dar
-  document.getElementById('filterPanel').hidden = currentView === 'kalender' || currentView === 'lagoversikt' || currentView === 'match';
+  document.getElementById('filterPanel').hidden = currentView === 'kalender' || currentView === 'lagoversikt' || currentView === 'match' || currentView === 'spelaren';
   const grupper = seasonData().grupper;
   const seasonEmpty = grupper.every(g => g.spelare.length === 0);
   document.getElementById('emptyHint').innerHTML = seasonEmpty
@@ -2146,23 +2201,26 @@ function sortSpelare(rows){
 
 function renderTable(){
   syncHistorik();
-  document.getElementById('tableCard').hidden = ['tabell', 'serie', 'lagdetalj', 'kalender', 'lagoversikt', 'match'].includes(currentView);
+  document.getElementById('tableCard').hidden = ['tabell', 'serie', 'lagdetalj', 'kalender', 'lagoversikt', 'match', 'spelaren'].includes(currentView);
   document.getElementById('standingsSection').hidden = currentView !== 'tabell';
   document.getElementById('serieSection').hidden = currentView !== 'serie';
   document.getElementById('lagSection').hidden = currentView !== 'lagdetalj';
   document.getElementById('kalenderSection').hidden = currentView !== 'kalender';
   document.getElementById('lagOversiktSection').hidden = currentView !== 'lagoversikt';
   document.getElementById('matchSection').hidden = currentView !== 'match';
-  document.getElementById('summaryStats').hidden = currentView === 'kalender' || currentView === 'lagoversikt' || currentView === 'match'; // siffrorna sager inget har
+  document.getElementById('summaryStats').hidden = currentView === 'kalender' || currentView === 'lagoversikt' || currentView === 'match' || currentView === 'spelaren'; // siffrorna sager inget har
+  document.getElementById('spelarSection').hidden = currentView !== 'spelaren';
   // Matchsidan: vy-menyn doljs (tillbaka-knappen och loggan tar en harifran) och matchens flikrad
   // fastnar overst i stallet
   document.body.classList.toggle('vy-match', currentView === 'match');
+  document.body.classList.toggle('vy-detalj', currentView === 'match' || currentView === 'spelaren');
   if (currentView === 'tabell') { renderStandings(); return; }
   if (currentView === 'kalender') { renderKalender(); return; }
   if (currentView === 'serie') { renderSerieVy(); return; }
   if (currentView === 'lagdetalj') { renderLagVy(); return; }
   if (currentView === 'lagoversikt') { renderLagOversikt(); return; }
   if (currentView === 'match') { renderMatchVy(); return; }
+  if (currentView === 'spelaren') { renderSpelarVy(); return; }
 
   const rowsRaw = getFilteredRows();
   const body = document.getElementById('bodyRows');
@@ -2190,7 +2248,7 @@ function renderTable(){
       const tr = document.createElement('tr');
       tr.innerHTML = `
         <td class="rk num col-rk">${rk}</td>
-        <td class="col-name"><div class="name-cell"><span class="full">${p.name}</span></div></td>
+        <td class="col-name"><div class="name-cell"><span class="full">${spelarLank(p.name, p.fodelsear, klubbAvLag(p.lag), esc(p.name))}</span></div></td>
         <td class="col-lag"><span class="lag-cell">${lagLogoHtml(p.lag)}<span class="lag-text">${p.lag}</span></span></td>
         <td class="col-pos"><span class="pos-badge">${p.pos || '–'}</span></td>
         <td class="num-col num col-fodelsear">${p.fodelsear || '–'}</td>
@@ -2255,7 +2313,7 @@ function renderTable(){
       const tr = document.createElement('tr');
       tr.innerHTML = `
         <td class="rk num col-rk">${rk}</td>
-        <td class="col-name"><div class="name-cell"><span class="full">${m.name}</span></div></td>
+        <td class="col-name"><div class="name-cell"><span class="full">${spelarLank(m.name, m.fodelsear, klubbAvLag(m.lag), esc(m.name))}</span></div></td>
         <td class="col-lag"><span class="lag-cell">${lagLogoHtml(m.lag)}<span class="lag-text">${m.lag}</span></span></td>
         <td class="num-col num col-fodelsear">${m.fodelsear || '–'}</td>
         <td class="num-col num col-gpi">${m.gpi}</td>
@@ -2622,7 +2680,7 @@ function byggSeriePoanglista(topplista, egnaRader, tomText){
     const tr = document.createElement('tr');
     tr.innerHTML = `
       <td class="rk num">${i+1}</td>
-      <td><div class="name-cell"><span class="full">${p.name}</span></div></td>
+      <td><div class="name-cell"><span class="full">${spelarLank(p.name, p.fodelsear, klubbAvLag(p.lag), esc(p.name))}</span></div></td>
       <td class="col-lag"><span class="lag-cell">${lagLogoHtml(p.lag)}<span class="lag-text">${p.lag}</span></span></td>
       <td><span class="pos-badge">${p.pos || '–'}</span></td>
       <td class="num-col num">${p.fodelsear || '–'}</td>
@@ -2897,6 +2955,172 @@ function renderKalender(){
   updateSummary(matcher.length, 0);
 }
 
+// ---- Spelarsidan: en spelare over alla sasonger, summerat per lag och aldersklass ----
+// Personen kanns igen pa namn + fodelsear (over alla klubbar, sa att lagbyten kommer med). Rader utan
+// fodelsear raknas med om klubben ar en av personens klubbar. Saknas fodelsearet helt: namn + klubb.
+const POSITION_NAMN = { CE: 'Center', LW: 'Vänsterforward', RW: 'Högerforward', LD: 'Vänsterback', RD: 'Högerback', GK: 'Målvakt' };
+let spelarOppna = new Set();     // utfallda lag-rader pa spelarsidan
+const spelarForsokta = new Set(); // sasonger som spelarsidan forsokt ladda
+function spelarLank(namn, ar, klubb, visat){
+  return `<a href="#" class="spelar-lank" data-namn="${esc(namn)}" data-ar="${esc(ar || '')}" data-klubb="${esc(klubb || '')}" title="Visa spelaren">${visat}</a>`;
+}
+// Ett klick pa ett spelarnamn var som helst oppnar spelarsidan (fangas fore radernas egna klick)
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('.spelar-lank');
+  if (!a) return;
+  e.preventDefault(); e.stopPropagation();
+  oppnaSpelare(a.dataset.namn, a.dataset.ar, a.dataset.klubb);
+}, true);
+function oppnaSpelare(namn, ar, klubb){
+  fokusSpelare = { namn, ar: ar || '', klubb: klubb || '' };
+  spelarOppna = new Set();
+  search = ''; searchInputEl.value = ''; searchBoxEl.classList.remove('has-value');
+  expandedRow = null;
+  bytVy('spelaren');
+  renderAll();
+  scrollTo(0, 0);
+}
+function sasongerNyastForst(){ return Object.keys(DATAINDEX.sasonger).sort().reverse(); }
+function spelarensRader(fs){
+  const traffar = [];
+  sasongerNyastForst().forEach(sasong => {
+    const s = RAW[sasong];
+    if (!s) return;
+    s.grupper.forEach(g => {
+      (g.spelare || []).forEach(r => { if (r[0] === fs.namn) traffar.push({ typ: 's', sasong, g, r, lag: r[1], ar: r[3] || '' }); });
+      (g.malvakter || []).forEach(r => { if (r[0] === fs.namn) traffar.push({ typ: 'm', sasong, g, r, lag: r[1], ar: r[2] || '' }); });
+    });
+  });
+  if (fs.ar) {
+    const klubbar = new Set(traffar.filter(t => t.ar === fs.ar).map(t => klubbAvLag(t.lag)));
+    return traffar.filter(t => t.ar === fs.ar || (!t.ar && klubbar.has(klubbAvLag(t.lag))));
+  }
+  return traffar.filter(t => klubbAvLag(t.lag) === fs.klubb);
+}
+const sasongKort = s => `${s.slice(2, 4)}/${s.slice(5, 7)}`;
+function renderSpelarVy(){
+  const el = document.getElementById('spelarSection');
+  el.innerHTML = '';
+  const fs = fokusSpelare;
+  if (!fs) return;
+  // Alla sasonger behovs (spelarens tidigare sasonger) - ladda de som saknas och rita om
+  const saknas = sasongerNyastForst().filter(s => !RAW[s] && !spelarForsokta.has(s));
+  if (saknas.length) {
+    saknas.forEach(s => spelarForsokta.add(s));
+    Promise.all(saknas.map(s => laddaSasong(s).catch(() => {}))).then(() => { if (currentView === 'spelaren') renderSpelarVy(); });
+  }
+  // Serier dar spelaren star i truppen men inte spelat nagon match visas inte (om det finns andra)
+  const allaRader = spelarensRader(fs);
+  const spelat = t => (t.typ === 's' ? t.r[4] : +t.r[5] || 0) > 0;
+  const rader = allaRader.some(spelat) ? allaRader.filter(spelat) : allaRader;
+  const namn = snyggtNamn(fs.namn);
+  const ar = fs.ar || (rader.find(t => t.ar) || {}).ar || '';
+  if (!rader.length) {
+    el.innerHTML = `<div class="sp-head"><div class="sp-info"><h2 class="sp-namn">${esc(namn)}</h2>${ar ? `<div class="sp-meta">Född ${esc(ar)}</div>` : ''}</div></div>
+      <div class="table-card"><div class="empty-state"><div class="big">${saknas.length ? 'Hämtar statistiken…' : 'Ingen statistik hittades'}</div>${saknas.length ? '' : 'Spelaren finns inte i någon serie med spelarstatistik. U14-serierna saknar spelarstatistik på swehockey.'}</div></div>`;
+    return;
+  }
+
+  // Summering per sasong -> lag (kanoniskt namn + aldersklass) -> serier
+  const sasonger = [];
+  rader.forEach(t => {
+    let s = sasonger.find(x => x.sasong === t.sasong);
+    if (!s) sasonger.push(s = { sasong: t.sasong, lag: new Map() });
+    const kanon = kanonisktLagForSasong(t.lag, t.g.kategori, t.sasong);
+    const k = t.sasong + '|' + kanon + '|' + t.g.kategori;
+    if (!s.lag.has(k)) s.lag.set(k, { k, lag: kanon, kategori: t.g.kategori, s: [], m: [] });
+    s.lag.get(k)[t.typ].push(t);
+  });
+  const sumS = lista => lista.reduce((a, t) => ({ gp: a.gp + t.r[4], g: a.g + t.r[5], a: a.a + t.r[6], tp: a.tp + t.r[7], pim: a.pim + t.r[8] }), { gp: 0, g: 0, a: 0, tp: 0, pim: 0 });
+  const sumM = lista => {
+    const x = lista.reduce((a, t) => ({ gp: a.gp + (+t.r[5] || 0), sek: a.sek + mipTillSekunder(t.r[6]), ga: a.ga + (+t.r[7] || 0), svs: a.svs + (+t.r[8] || 0), sog: a.sog + (+t.r[9] || 0), so: a.so + (+t.r[12] || 0) }),
+      { gp: 0, sek: 0, ga: 0, svs: 0, sog: 0, so: 0 });
+    return { ...x, pct: x.sog ? x.svs / x.sog * 100 : null, gaa: x.sek ? x.ga * 3600 / x.sek : null };
+  };
+  const arMalvakt = rader.some(t => t.typ === 'm');
+  // Utespelartabellen visas inte for en ren malvakt utan poang eller utvisningar
+  const visaUte = rader.some(t => t.typ === 's' && (t.r[2] !== 'GK' || t.r[7] > 0 || t.r[8] > 0));
+
+  // Huvudet: senaste sasongens lag med flest matcher
+  const senaste = sasonger[0];
+  const gpFor = l => sumS(l.s).gp + sumM(l.m).gp;
+  const huvudLag = [...senaste.lag.values()].sort((a, b) => gpFor(b) - gpFor(a))[0];
+  const senasteRader = rader.filter(t => t.sasong === senaste.sasong);
+  const pos = [...new Set(senasteRader.filter(t => t.typ === 's').map(t => t.r[2]))].filter(p => p !== 'GK' || !arMalvakt);
+  const posText = arMalvakt ? 'Målvakt' : pos.map(p => POSITION_NAMN[p] || p).join(' / ');
+  const nummer = [...new Set(senasteRader.filter(t => t.typ === 's' && t.r[9] != null).map(t => t.r[9]))];
+  const klubbar = [...new Set(rader.map(t => klubbAvLag(t.lag)))];
+  const tot = sumS(senasteRader.filter(t => t.typ === 's'));
+  const totM = sumM(senasteRader.filter(t => t.typ === 'm'));
+
+  const head = document.createElement('div');
+  head.className = 'sp-head ' + kategoriChipClass(huvudLag.kategori).replace('chip-', 'kort-');
+  head.innerHTML = `<div class="sp-bild" aria-hidden="true">${lagLogoHtml(huvudLag.lag)}</div>
+    <div class="sp-info">
+      <h2 class="sp-namn">${esc(namn)}</h2>
+      <button type="button" class="sp-laget">${lagLogoHtml(huvudLag.lag)}<span>${esc(huvudLag.lag)}</span><span class="chip ${kategoriChipClass(huvudLag.kategori)}">${huvudLag.kategori}</span></button>
+      <div class="sp-meta">${[posText, ar && `Född ${ar}`, nummer.length && `#${nummer.join(', #')}`].filter(Boolean).map(esc).join(' · ')}</div>
+    </div>`;
+  head.querySelector('.sp-laget').addEventListener('click', () => {
+    if (senaste.sasong === currentSeason) oppnaLagOversikt(huvudLag.lag, huvudLag.kategori);
+  });
+  el.appendChild(head);
+
+  const fakta = document.createElement('div');
+  fakta.className = 'mv-kort sp-fakta';
+  const faktaRader = [['Position', posText || '–'], ['Född', ar || '–'], ['Tröjnummer', nummer.length ? nummer.join(', ') : '–'],
+    [klubbar.length > 1 ? 'Klubbar' : 'Klubb', klubbar.join(', ')]];
+  fakta.innerHTML = `<div class="sp-fakta-grid">${faktaRader.map(([k, v]) => `<div><span>${k}</span><b>${esc(v)}</b></div>`).join('')}</div>
+    <div class="sp-rutor">${(visaUte ? [['Matcher', tot.gp], ['Mål', tot.g], ['Assist', tot.a], ['Poäng', tot.tp], ['Utv. min', tot.pim]]
+      : [['Matcher', totM.gp], ['Räddn. %', totM.pct == null ? '–' : procent(totM.pct)], ['GAA', totM.gaa == null ? '–' : totM.gaa.toFixed(2)], ['Hållna nollor', totM.so]])
+      .map(([k, v]) => `<div class="sp-ruta"><b>${v}</b><span>${k}</span></div>`).join('')}</div>
+    <div class="sp-rutor-not">Säsongen ${sasongKort(senaste.sasong).replace('/', '–')}, alla serier</div>`;
+  el.appendChild(fakta);
+
+  // Tabell per sasong och lag; ett klick pa laget fäller ut lagets serier
+  const tabell = (rubrik, typ, kolumner, varden) => {
+    const k = document.createElement('div');
+    k.className = 'mv-kort sp-tabell';
+    k.style.setProperty('--sp-kol', kolumner.length);
+    let html = `<h3>${rubrik}</h3><div class="sp-rad sp-th"><span>Säsong och lag</span>${kolumner.map(c => `<span>${c}</span>`).join('')}<span></span></div>`;
+    sasonger.forEach(s => {
+      const lagen = [...s.lag.values()].filter(l => l[typ].length)
+        .sort((a, b) => kategoriOrdning(b.kategori) - kategoriOrdning(a.kategori) || a.lag.localeCompare(b.lag, 'sv'));
+      if (!lagen.length) return;
+      html += `<div class="sp-sasong">${sasongKort(s.sasong)}</div>`;
+      lagen.forEach(l => {
+        const oppen = spelarOppna.has(l.k + typ);
+        const serier = l[typ];
+        html += `<button type="button" class="sp-rad sp-lagrad${oppen ? ' oppen' : ''}" data-k="${esc(l.k + typ)}" aria-expanded="${oppen}">
+          <span class="sp-lagnamn">${lagLogoHtml(l.lag)}<span><b>${esc(l.lag)} <span class="chip ${kategoriChipClass(l.kategori)}">${l.kategori}</span></b>
+          <small>${serier.length === 1 ? esc(serier[0].g.serie) : serier.length + ' serier'}</small></span></span>
+          ${varden(serier).map((v, i) => `<span class="num${i === kolumner.length - 2 && typ === 's' ? ' sp-tp' : ''}">${v}</span>`).join('')}
+          <span class="sp-pil">▾</span></button>`;
+        if (oppen) serier.forEach(t => {
+          const lank = t.sasong === currentSeason;
+          html += `<div class="sp-rad sp-serierad"><span>${lank ? `<a href="#" class="sp-serie" data-serie="${esc(t.g.serie)}" data-lag="${esc(t.lag)}">` : ''}${esc(t.g.serie)}${lank ? '</a>' : ''}${t.lag !== l.lag ? `<small> · ${esc(t.lag)}</small>` : ''}</span>
+            ${varden([t]).map(v => `<span class="num">${v}</span>`).join('')}<span></span></div>`;
+        });
+      });
+    });
+    k.innerHTML = html;
+    k.querySelectorAll('.sp-lagrad').forEach(b => b.addEventListener('click', () => {
+      spelarOppna.has(b.dataset.k) ? spelarOppna.delete(b.dataset.k) : spelarOppna.add(b.dataset.k);
+      renderSpelarVy();
+    }));
+    k.querySelectorAll('.sp-serie').forEach(a => a.addEventListener('click', e => { e.preventDefault(); filtreraPaLag(a.dataset.lag, a.dataset.serie); }));
+    return k;
+  };
+  if (visaUte) el.appendChild(tabell('Poäng per lag', 's', ['GP', 'M', 'A', 'P', 'UTV'], l => { const x = sumS(l); return [x.gp, x.g, x.a, x.tp, x.pim]; }));
+  if (arMalvakt) el.appendChild(tabell('Målvaktsstatistik per lag', 'm', ['GP', 'SVS%', 'GAA', 'SO'],
+    l => { const x = sumM(l); return [x.gp, x.pct == null ? '–' : procent(x.pct), x.gaa == null ? '–' : x.gaa.toFixed(2), x.so]; }));
+  el.insertAdjacentHTML('beforeend', `<div class="empty-hint sp-not">Tryck på ett lag för att se varje serie. Statistik från stats.swehockey.se – U14-serierna saknar spelarstatistik.</div>`);
+}
+// Lagets kanoniska namn i en viss sasong (kanonisktLag gäller den valda sasongen)
+function kanonisktLagForSasong(lag, kat, sasong){
+  return sasong === currentSeason ? kanonisktLag(lag, kat) : lag;
+}
+
 // ---- Lagoversikt: laget (i en aldersklass) over hela sasongen, alla dess serier ----
 function lagetsGrupper(lag, kategori){
   const namn = lagetsNamn(lag, kategori);
@@ -3070,9 +3294,11 @@ function snyggtNamn(n){
   const m = String(n || '').match(/^([^,]+),\s*(.+)$/);
   return m ? `${m[2]} ${m[1]}` : String(n || '');
 }
-function spelareHtml(p){
+function spelareHtml(p, sida){
   if (!p) return '<span class="mh-anon">Laget</span>';
-  return `<span class="mh-nr">${p.nr}</span>${esc(snyggtNamn(p.namn))}`;
+  // Med sida ('h'/'b') blir namnet en lank till spelarsidan, om spelaren finns i statistiken
+  const s = sida && matchSpelare && matchSpelare[sida] ? matchSpelare[sida](p) : null;
+  return `<span class="mh-nr">${p.nr}</span>${s ? spelarLank(s.namn, s.ar, s.klubb, esc(snyggtNamn(p.namn))) : esc(snyggtNamn(p.namn))}`;
 }
 function periodNamn(p){
   const s = String(p || '');
@@ -3127,6 +3353,7 @@ function renderMatchVy(){
     return;
   }
   const { g, rad, spelad, id } = hit;
+  matchSpelare = { h: spelarSlagare(f.hemma, g.kategori), b: spelarSlagare(f.borta, g.kategori) };
   if (id) laddaMatchData(id);
   const live = !spelad ? liveFor(g, rad) : null;
   const liveId = !spelad ? (liveEntry(g, rad) || {}).id : null;
@@ -3256,16 +3483,16 @@ function byggHandelser(d, f){
     let ikon = '', text = '';
     if (e.typ === 'mal') {
       const lage = lageEtikett(e.lage);
-      const ass = (e.assist || []).map(a => spelareHtml(a)).join(', ');
+      const ass = (e.assist || []).map(a => spelareHtml(a, e.lag)).join(', ');
       ikon = `<span class="mh-stallning">${esc(e.stallning)}</span>`;
-      text = `<span class="mh-huvud">${spelareHtml(e.spelare)}${e.malnr ? `<span class="mh-malnr">(${e.malnr})</span>` : ''}${lage ? `<span class="mh-lage">${esc(lage)}</span>` : ''}</span>`
+      text = `<span class="mh-huvud">${spelareHtml(e.spelare, e.lag)}${e.malnr ? `<span class="mh-malnr">(${e.malnr})</span>` : ''}${lage ? `<span class="mh-lage">${esc(lage)}</span>` : ''}</span>`
         + (ass ? `<span class="mh-ass">Assist: ${ass}</span>` : '');
     } else if (e.typ === 'utv') {
       ikon = `<span class="mh-ikon mh-ikon-utv">${e.min} min</span>`;
-      text = `<span class="mh-huvud">${spelareHtml(e.spelare)}</span><span class="mh-ass">${esc(utvOrsak(e.orsak))}</span>`;
+      text = `<span class="mh-huvud">${spelareHtml(e.spelare, e.lag)}</span><span class="mh-ass">${esc(utvOrsak(e.orsak))}</span>`;
     } else if (e.typ === 'mv_in' || e.typ === 'mv_ut') {
       ikon = `<span class="mh-ikon">MV</span>`;
-      text = `<span class="mh-huvud">${e.typ === 'mv_in' ? (e.tid === '00:00' ? 'Startar i mål: ' : 'In i mål: ') : 'Ut ur mål: '}${spelareHtml(e.spelare)}</span>`;
+      text = `<span class="mh-huvud">${e.typ === 'mv_in' ? (e.tid === '00:00' ? 'Startar i mål: ' : 'In i mål: ') : 'Ut ur mål: '}${spelareHtml(e.spelare, e.lag)}</span>`;
     } else if (e.typ === 'timeout') {
       ikon = `<span class="mh-ikon">TO</span>`;
       text = `<span class="mh-huvud">Timeout</span>`;
@@ -3348,7 +3575,7 @@ function byggMatchStatistik(d, f){
       const lag = s === 'h' ? f.hemma : f.borta;
       return `<div class="ms-topp-lag">${lagLogoHtml(lag)}<span>${esc(lag)}</span></div>
         <table class="ms-topp"><thead><tr><th>Spelare</th><th title="Mål">M</th><th title="Assist">A</th><th title="Poäng">P</th><th title="Utvisningsminuter">UTV</th></tr></thead>
-        <tbody>${rader.map(r => `<tr><td>${spelareHtml(r.p)}</td><td>${r.m}</td><td>${r.a}</td><td><b>${r.m + r.a}</b></td><td>${r.utv ? r.utv + ' min' : '–'}</td></tr>`).join('')}</tbody></table>`;
+        <tbody>${rader.map(r => `<tr><td>${spelareHtml(r.p, s)}</td><td>${r.m}</td><td>${r.a}</td><td><b>${r.m + r.a}</b></td><td>${r.utv ? r.utv + ' min' : '–'}</td></tr>`).join('')}</tbody></table>`;
     }).join('');
     wrap.appendChild(k);
   }
@@ -3359,7 +3586,7 @@ function byggMatchStatistik(d, f){
     const k = document.createElement('div');
     k.className = 'mv-kort';
     k.innerHTML = '<h3>Målvakter</h3>' + mv.map(s => d.lag[s].malvakter.map(m => `
-      <div class="ms-mv">${lagLogoHtml(s === 'h' ? f.hemma : f.borta)}<span class="ms-mv-namn">${spelareHtml(m)}</span>
+      <div class="ms-mv">${lagLogoHtml(s === 'h' ? f.hemma : f.borta)}<span class="ms-mv-namn">${spelareHtml(m, s)}</span>
         <span class="ms-mv-v">${m.rdd != null ? `${m.rdd} av ${m.skott} räddade` : ''}</span>
         <span class="ms-mv-p">${m.skott ? procent(m.rdd / m.skott * 100) : '–'}</span></div>`).join('')).join('');
     wrap.appendChild(k);
@@ -3367,29 +3594,34 @@ function byggMatchStatistik(d, f){
   return wrap;
 }
 
-// Fodelsearet for en spelare i en laguppstallning, fran sasongens spelar- och malvaktsstatistik for
-// laget i aldersklassen. Uppstallningen kan ha fler fornamn an statistiken ("Dahlman, Albin Birger"
-// mot "Dahlman, Albin"), sa: helt namn, sedan efternamn + forsta fornamnet, sist nummer + efternamn.
-function fodelsearSlagare(lag, kat){
+// Spelaren i sasongens statistik (namn som dar, fodelsear, klubb) for en spelare i en matchrapport -
+// for fodelsearet i uppstallningen och lankarna till spelarsidan. Matchrapporten kan ha fler fornamn
+// an statistiken ("Dahlman, Albin Birger" mot "Dahlman, Albin"), sa: helt namn, sedan efternamn +
+// forsta fornamnet, sist nummer + efternamn. Bara lagets egna spelare i aldersklassen raknas.
+function spelarSlagare(lag, kat){
   const namn = new Set(lagetsNamn(lag, kat).concat([lag]));
   const norm = s => String(s || '').toLowerCase().replace(/\s+/g, ' ').trim();
   const kort = s => { const [efter, fore = ''] = norm(s).split(','); return efter.trim() + ',' + fore.trim().split(' ')[0]; };
   const efternamn = s => norm(s).split(',')[0].trim();
   const hel = new Map(), forsta = new Map(), nummer = new Map();
-  const lagg = (m, k, ar) => { if (!ar) return; m.set(k, m.has(k) && m.get(k) !== ar ? null : ar); }; // tvetydigt = inget
+  // Tvetydigt (tva olika spelare pa samma nyckel) = ingen traff
+  const lagg = (m, k, v) => { const id = v.namn + '|' + v.ar; m.set(k, m.has(k) && (m.get(k) === null || m.get(k).id !== id) ? null : { ...v, id }); };
   seasonDataAlla().grupper.filter(g => g.kategori === kat).forEach(g => {
     (g.spelare || []).forEach(r => { if (!namn.has(r[1])) return;
-      lagg(hel, norm(r[0]), r[3]); lagg(forsta, kort(r[0]), r[3]);
-      if (r[9] != null) lagg(nummer, r[9] + '|' + efternamn(r[0]), r[3]); });
-    (g.malvakter || []).forEach(r => { if (!namn.has(r[1])) return; lagg(hel, norm(r[0]), r[2]); lagg(forsta, kort(r[0]), r[2]); });
+      const v = { namn: r[0], ar: r[3] || '', klubb: klubbAvLag(r[1]) };
+      lagg(hel, norm(r[0]), v); lagg(forsta, kort(r[0]), v);
+      if (r[9] != null) lagg(nummer, r[9] + '|' + efternamn(r[0]), v); });
+    (g.malvakter || []).forEach(r => { if (!namn.has(r[1])) return;
+      const v = { namn: r[0], ar: r[2] || '', klubb: klubbAvLag(r[1]) };
+      lagg(hel, norm(r[0]), v); lagg(forsta, kort(r[0]), v); });
   });
-  return p => (p && (hel.get(norm(p.namn)) || forsta.get(kort(p.namn)) || nummer.get(p.nr + '|' + efternamn(p.namn)))) || '';
+  return p => (p && (hel.get(norm(p.namn)) || forsta.get(kort(p.namn)) || nummer.get(p.nr + '|' + efternamn(p.namn)))) || null;
 }
+let matchSpelare = null; // {h, b}: spelarSlagare for matchen som visas (satts i renderMatchVy)
 
 function byggUppstallning(d, f, g){
   const wrap = document.createElement('div');
   wrap.className = 'mv-uppstallning';
-  const fodd = g ? { h: fodelsearSlagare(f.hemma, g.kategori), b: fodelsearSlagare(f.borta, g.kategori) } : null;
   // Mal och assist (och utvisningsminuter) i matchen per spelare (lag + nummer)
   const poang = {}, utvMin = {};
   (d.handelser || []).filter(e => e.typ === 'utv' && e.spelare).forEach(e => {
@@ -3405,8 +3637,8 @@ function byggUppstallning(d, f, g){
     const pt = poang[sida + '|' + p.nr], um = utvMin[sida + '|' + p.nr];
     const extra = (pt ? `<span class="lu-pt" title="${pt[0]} mål, ${pt[1]} assist">${pt[0]}+${pt[1]}</span>` : '')
       + (um ? `<span class="lu-utv" title="${um} utvisningsminuter">${um} min</span>` : '');
-    const ar = fodd ? fodd[sida](p) : '';
-    return `<span class="lu-plats"><span class="lu-pos">${pos || ''}</span><span class="lu-namn">${spelareHtml(p)}${ar ? `<span class="lu-ar" title="Födelseår">${esc(String(ar))}</span>` : ''}</span>${extra ? `<span class="lu-extra">${extra}</span>` : ''}</span>`;
+    const ar = matchSpelare && (matchSpelare[sida](p) || {}).ar || '';
+    return `<span class="lu-plats"><span class="lu-pos">${pos || ''}</span><span class="lu-namn">${spelareHtml(p, sida)}${ar ? `<span class="lu-ar" title="Födelseår">${esc(String(ar))}</span>` : ''}</span>${extra ? `<span class="lu-extra">${extra}</span>` : ''}</span>`;
   };
   const KEDJA = { '1st Line': '1:a femman', '2nd Line': '2:a femman', '3rd Line': '3:e femman', '4th Line': '4:e femman', '5th Line': '5:e femman' };
   ['h', 'b'].forEach(sida => {
@@ -3484,7 +3716,7 @@ function byggInforMatch(g, f, spelad){
     const topp = (g.spelare || []).filter(r => N.has(r[1]) && r[7] >= 1).sort((a, b) => (b[7] - a[7]) || (b[5] - a[5])).slice(0, 3);
     k.innerHTML = `<h3>${lagLogoHtml(lag)}<span>${esc(lag)}</span></h3>${plac}
       ${form.length ? `<div class="if-rubrik">Form, senaste ${form.length}</div><div class="if-formrad">${formHtml}</div>` : ''}
-      ${topp.length ? `<div class="if-rubrik">Poängledare i serien</div>${topp.map(r => `<div class="if-topp"><span>${r[9] != null ? `<span class="mh-nr">${r[9]}</span>` : ''}${esc(snyggtNamn(r[0]))}</span><span class="num">${r[5]}+${r[6]} = <b>${r[7]}</b></span></div>`).join('')}` : ''}`;
+      ${topp.length ? `<div class="if-rubrik">Poängledare i serien</div>${topp.map(r => `<div class="if-topp"><span>${r[9] != null ? `<span class="mh-nr">${r[9]}</span>` : ''}${spelarLank(r[0], r[3], klubbAvLag(r[1]), esc(snyggtNamn(r[0])))}</span><span class="num">${r[5]}+${r[6]} = <b>${r[7]}</b></span></div>`).join('')}` : ''}`;
     k.querySelector('h3').addEventListener('click', () => filtreraPaLag(lag, g.serie));
     return k;
   };
@@ -3863,12 +4095,13 @@ function tillstand(){
     excluded:[...excluded], excludedSeries:[...excludedSeries], excludedKategori:[...excludedKategori],
     excludedDistrikt:[...excludedDistrikt], excludedStatus: excludedStatus ? [...excludedStatus] : null,
     excludedFodelsear:[...excludedFodelsear], excludedPosition:[...excludedPosition],
-    search, sortKey, sortDir, fokusMatch };
+    search, sortKey, sortDir, fokusMatch, fokusSpelare };
 }
 function navNyckel(s){
   // Serie-vyn visar den serie som filtren pekar ut - byte av serie ar ocksa ett nytt steg
   return JSON.stringify([s.season, s.view, s.fokusLag, s.fokusSerie, s.view === 'lagoversikt' ? s.fokusKategori : null,
-    s.view === 'serie' ? [s.excludedSeries, s.excludedKategori] : null, s.view === 'match' ? s.fokusMatch : null]);
+    s.view === 'serie' ? [s.excludedSeries, s.excludedKategori] : null, s.view === 'match' ? s.fokusMatch : null,
+    s.view === 'spelaren' ? s.fokusSpelare : null]);
 }
 function adressFor(s){
   const delar = [];
@@ -3885,6 +4118,9 @@ function adressFor(s){
   } else if (s.view === 'match') {
     const f = s.fokusMatch;
     if (f) delar.push('match', f.serie, f.datum, encodeURIComponent(f.hemma), encodeURIComponent(f.borta));
+  } else if (s.view === 'spelaren') {
+    const p = s.fokusSpelare;
+    if (p) delar.push('spelaren', encodeURIComponent(p.namn), p.ar || '-', encodeURIComponent(p.klubb || ''));
   } else if (s.view !== 'tabell') {
     delar.push(s.view);
   }
@@ -3910,7 +4146,7 @@ const ARAPP = matchMedia('(display-mode: standalone)').matches || navigator.stan
 function visaTillbaka(){
   const steg = history.state && history.state.steg || 0;
   // Pa matchsidan doljs vy-menyn, sa dar visas knappen aven i webblasaren
-  document.getElementById('tillbakaKnapp').hidden = !((ARAPP || currentView === 'match') && steg > 0);
+  document.getElementById('tillbakaKnapp').hidden = !((ARAPP || currentView === 'match' || currentView === 'spelaren') && steg > 0);
 }
 document.getElementById('tillbakaKnapp').addEventListener('click', () => history.back());
 // Oppnar vyn som adressen pekar ut - vid sidladdning och om nagon andrar adressen for hand
@@ -3924,6 +4160,7 @@ function tillampaAdress(){
   if (!VISA_SASONGSVAL) currentSeason = seasonList()[0];
   const [vy, id, lagNamn] = delar;
   if (vy === 'match' && delar.length >= 5) return oppnaMatch({ serie: delar[1], datum: delar[2], hemma: delar[3], borta: delar[4] });
+  if (vy === 'spelaren' && delar[1]) return oppnaSpelare(delar[1], delar[2] && delar[2] !== '-' ? delar[2] : '', delar[3] || '');
   if (vy === 'laget' && id && lagNamn) return oppnaLagOversikt(lagNamn, id);
   const g = id && seasonData().grupper.find(x => x.id === id);
   if (vy === 'serie' && g) return filtreraPaSerie(g);
@@ -3940,6 +4177,7 @@ window.addEventListener('popstate', async e => {
   if (currentView === 'kalender' && s.view !== 'kalender') kalSparadScroll = scrollY;
   currentSeason = s.season; currentView = s.view;
   fokusLag = s.fokusLag; fokusSerie = s.fokusSerie; fokusKategori = s.fokusKategori || null; fokusMatch = s.fokusMatch || null;
+  fokusSpelare = s.fokusSpelare || null;
   excluded = new Set(s.excluded); excludedSeries = new Set(s.excludedSeries);
   excludedKategori = new Set(s.excludedKategori); excludedFodelsear = new Set(s.excludedFodelsear);
   excludedDistrikt = new Set(s.excludedDistrikt || []);
