@@ -1617,12 +1617,7 @@ function renderFilters(){
       if (!lagRader.has(id)) lagRader.set(id, { lag: kanon, kategori: g.kategori, nycklar: allaNycklar.get(id) });
     });
   });
-  // Bokstavsordning pa klubben och sedan aldern, yngst forst. Numrerade lag ("Boo HC 1", "Boo HC 2")
-  // sorteras som klubben, sa att de hamnar bland klubbens ovriga lag i ratt alder.
-  const klubb = n => n.replace(/\s+\d+$/, '');
-  const lagLista = [...lagRader.values()].sort((a, b) =>
-    klubb(a.lag).localeCompare(klubb(b.lag), 'sv') || kategoriOrdning(a.kategori) - kategoriOrdning(b.kategori)
-    || a.lag.localeCompare(b.lag, 'sv', { numeric: true }));
+  const lagLista = [...lagRader.values()].sort(jamforLag);
   buildDropdown('#ddLag .dropdown-toggle', '.dropdown-panel', lagLista.map(({ lag, kategori, nycklar }) => ({
     key: lag + '||' + kategori,
     checked: nycklar.some(k => !excluded.has(k)),
@@ -2031,7 +2026,7 @@ function renderHead(cols){
         const last = (currentView === 'spelare' || currentView === 'malvakt') && c.num && c.key !== 'fodelsear';
         if (last) { sortKey = c.key; sortDir = BASTA_FORST_STIGANDE.has(c.key) ? 1 : -1; }
         else if (sortKey === c.key) sortDir *= -1;
-        else { sortKey = c.key; sortDir = -1; }
+        else { sortKey = c.key; sortDir = c.num ? -1 : 1; } // text (namn, lag) borjar fran A, siffror storst forst
         renderTable();
       });
     }
@@ -2039,8 +2034,17 @@ function renderHead(cols){
   });
 }
 
+// Lag i bokstavsordning pa klubben och sedan aldern, yngst forst. Numrerade lag ("Boo HC 1", "Boo HC 2")
+// sorteras som klubben, sa att de hamnar bland klubbens ovriga lag i ratt alder. Anvands i lagfiltret
+// och i Lag-vyn.
+const klubbNamn = n => String(n || '').replace(/\s+\d+$/, '');
+function jamforLag(a, b){
+  return klubbNamn(a.lag).localeCompare(klubbNamn(b.lag), 'sv') || kategoriOrdning(a.kategori) - kategoriOrdning(b.kategori)
+    || String(a.lag).localeCompare(String(b.lag), 'sv', { numeric: true });
+}
 function sortRows(rows){
   return rows.slice().sort((a,b) => {
+    if (sortKey === 'lag' && currentView === 'lag') return jamforLag(a, b) * sortDir;
     let va = a[sortKey], vb = b[sortKey];
     if (va == null) va = -Infinity; if (vb == null) vb = -Infinity;
     if (typeof va === 'string') return va.localeCompare(vb, 'sv') * sortDir;
@@ -3611,7 +3615,7 @@ const searchBoxEl = document.getElementById('searchBox');
 // Varje vy har sina egna kolumner - vissa sorteringsnycklar (t.ex. "svspct") finns bara
 // i Malvakt-vyn. Byter man vy atestalls darfor sorteringen till vyns naturliga standard,
 // annars skulle listan se osorterad ut om den ardvande nyckeln inte finns pa raderna.
-const VY_DEFAULT_SORT = { spelare:['tp',-1], lag:['tp',-1], malvakt:['svspct',-1], tabell:['tp',-1], serie:['tp',-1] };
+const VY_DEFAULT_SORT = { spelare:['tp',-1], lag:['lag',1], malvakt:['svspct',-1], tabell:['tp',-1], serie:['tp',-1] };
 function bytVy(nyVy){
   if (currentView === 'kalender' && nyVy !== 'kalender') kalSparadScroll = scrollY;
   if (nyVy !== currentView) {
