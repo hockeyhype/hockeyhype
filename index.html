@@ -3003,7 +3003,9 @@ function oppnaSpelare(namn, ar, klubb){
   renderAll();
   scrollTo(0, 0);
 }
-function sasongerNyastForst(){ return Object.keys(DATAINDEX.sasonger).sort().reverse(); }
+// Sasonger som inte visas pa spelarsidan - 2025-26 ar ofullstandig (bara en del av Stockholm)
+const SPELARSIDA_DOLDA_SASONGER = new Set(['2025-26']);
+function sasongerNyastForst(){ return Object.keys(DATAINDEX.sasonger).filter(s => !SPELARSIDA_DOLDA_SASONGER.has(s)).sort().reverse(); }
 function spelarensRader(fs){
   const traffar = [];
   sasongerNyastForst().forEach(sasong => {
