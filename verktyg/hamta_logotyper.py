@@ -13,7 +13,8 @@ import io, json, os, re, sys, unicodedata, urllib.request
 MAPP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, MAPP)
 import hockeydata, swehockey
-from PIL import Image
+from PIL import Image, ImageFile
+ImageFile.LOAD_TRUNCATED_IMAGES = True  # några av swehockeys bilder är avkortade men går att visa
 
 # Distriktens klubbsidor på swehockey (sökvägen efter /District/)
 DISTRIKTSIDOR = ["Stockholm", "Uppland", "Sodermanland", "Gotland",
@@ -40,11 +41,12 @@ def lag_bas(namn):
 
 def klubb_for(lag, klubbar):
     """Klubbnamnet (ur klubbar) som laget hör till, eller None. Längsta träff vinner."""
-    b = lag_bas(lag)
+    b, hel = lag_bas(lag), norm(lag.split("/")[0])  # hel: med siffror och färg ('HV 71 Blå', 'HA74')
     bast = None
     for k in klubbar:
         c = norm(k)
-        if b == c or b.startswith(c + " ") or (len(b) >= 4 and c.startswith(b + " ")):
+        if (b == c or b.startswith(c + " ") or (len(b) >= 4 and c.startswith(b + " "))
+                or hel == c or hel.startswith(c + " ")):
             if not bast or len(c) > len(norm(bast)):
                 bast = k
     return bast
