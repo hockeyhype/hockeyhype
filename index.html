@@ -2044,7 +2044,8 @@ function jamforLag(a, b){
 }
 function sortRows(rows){
   return rows.slice().sort((a,b) => {
-    if (sortKey === 'lag' && currentView === 'lag') return jamforLag(a, b) * sortDir;
+    // Lag: klubb och alder (vandbar), inom laget alltid flest poang forst
+    if (sortKey === 'lag') return jamforLag(a, b) * sortDir || (b.tp ?? 0) - (a.tp ?? 0);
     let va = a[sortKey], vb = b[sortKey];
     if (va == null) va = -Infinity; if (vb == null) vb = -Infinity;
     if (typeof va === 'string') return va.localeCompare(vb, 'sv') * sortDir;
