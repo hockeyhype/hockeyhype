@@ -1,6 +1,6 @@
 # Hockeyhype
 
-Tabeller, resultat och spelarstatistik för ungdomshockey i Stockholm, Uppland och Södermanland (U14–U18, pojkar och flickor), hämtat från [stats.swehockey.se](https://stats.swehockey.se).
+Tabeller, resultat och spelarstatistik för ungdomshockey i Stockholm, Uppland och Södermanland (U13–U20, pojkar och flickor), hämtat från [stats.swehockey.se](https://stats.swehockey.se).
 
 Sidan är `index.html`. Datan ligger i `data/` och laddas av sidan när den öppnas:
 

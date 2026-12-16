@@ -91,6 +91,7 @@ tr.markerad td{background:var(--thead-bg);}
 .chip{font-family:"Oswald",sans-serif;font-size:12px;font-weight:600;padding:1px 7px;border-radius:5px;color:#fff;margin-right:6px;}
 .c-U15P{background:var(--u15);} .c-U16P{background:var(--u16);} .c-U18H{background:var(--u18);}
 .c-U14P{background:#2F6B4F;} .c-U14F,.c-U16F{background:#6B3A8E;}
+.c-U13P{background:#1F6B78;} .c-U20H{background:#A04A12;}
 .not{color:var(--text-faint);font-size:14px;margin:14px 0 0;}
 .lista{columns:2 220px;column-gap:24px;margin:0;padding:12px 14px;list-style:none;}
 .lista li{padding:3px 0;break-inside:avoid;} .lista a{color:var(--text);} .lista a:hover{color:var(--accent);}
@@ -219,7 +220,7 @@ def main():
         kommande = g["matcher"]["kommande"][:12]
         spelade = g["matcher"]["spelade"][:12]
         ledare = g["tabell"][0] if g["tabell"] else None
-        endast_tabell = g.get("endast_tabell")  # U14: tabell och matcher, ingen spelarstatistik
+        endast_tabell = g.get("endast_tabell")  # U13/U14: tabell och matcher, ingen spelarstatistik
         beskr = f"Tabell, resultat och kommande matcher för {g['serie']} ({kat}, {g['distrikt']}), säsong {sas}."
         lead = f"Tabell, resultat och kommande matcher, säsong {sas}. Uppdaterad {uppd}."
         matcher = (f'<section class="kort"><h2>Kommande matcher</h2>{matchlista(kommande, False, "Inga kommande matcher inlagda.")}</section>'
@@ -288,7 +289,7 @@ def main():
 <section class="kort"><h2>Lag A–Ö</h2><ul class="lista">{lagrad}</ul></section>"""
     skriv(args.ut, "serier/index.html",
           sida(f"Alla serier och lag – ungdomshockey {OMRADE} {sas} | Hockeyhype",
-               f"Tabeller, resultat och kommande matcher för alla {len(grupper)} serier och {len(lagslug)} lag i ungdomshockeyn i {OMRADE} (U14–U18, pojkar och flickor) säsong {sas}.",
+               f"Tabeller, resultat och kommande matcher för alla {len(grupper)} serier och {len(lagslug)} lag i ungdomshockeyn i {OMRADE} (U13–U20, pojkar och flickor) säsong {sas}.",
                "/serier/", innehall, sasong))
 
     idag = datetime.date.today().isoformat()

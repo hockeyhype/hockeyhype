@@ -9,8 +9,9 @@ Varje grupp: {"id", "serie", "kategori", "distrikt", "uppdaterad", "endast_tabel
 import datetime, json, os, re, unicodedata
 
 MAPP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
-KATEGORIER = {"U14P": "Pojkar 14 år", "U14F": "Flickor 14 år", "U15P": "Pojkar 15 år",
-              "U16P": "Pojkar 16 år", "U16F": "Flickor 16 år", "U18H": "Herrjuniorer 18 år"}
+KATEGORIER = {"U13P": "Pojkar 13 år", "U14P": "Pojkar 14 år", "U14F": "Flickor 14 år", "U15P": "Pojkar 15 år",
+              "U16P": "Pojkar 16 år", "U16F": "Flickor 16 år", "U18H": "Herrjuniorer 18 år",
+              "U20H": "Herrjuniorer 20 år"}
 
 
 def filnamn(distrikt):

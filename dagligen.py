@@ -13,7 +13,7 @@
      förra körningen - eller hände det i går eller i dag - hämtas även tabell och spelarstatistik.
      Annars behålls dem och bara schemat uppdateras (t.ex. flyttade matcher).
    - Trupplistan (födelseår) hämtas bara när det finns spelare vi inte känner igen.
-   - U14-serier (endast_tabell) har ingen spelarstatistik: bara tabell och spelschema.
+   - U13- och U14-serier (endast_tabell) har ingen spelarstatistik: bara tabell och spelschema.
    Med --full hämtas allt för alla serier. Det fångar rättelser, borttagna spelare och ändringar
    som schemat inte avslöjar.
 3. Kontrollerar varje serie mot förra körningen. Ser en serie trasig ut - den kraschar, tabellen

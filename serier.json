@@ -537,6 +537,174 @@
      "serie": "U14P DM E-slutspel",
      "kategori": "U14P",
      "endast_tabell": true
+    },
+    {
+     "id": "21719",
+     "serie": "U13P Blå grupp 1",
+     "kategori": "U13P",
+     "endast_tabell": true
+    },
+    {
+     "id": "21721",
+     "serie": "U13P Blå grupp 3",
+     "kategori": "U13P",
+     "endast_tabell": true
+    },
+    {
+     "id": "22407",
+     "serie": "U13P Grupp A Nord",
+     "kategori": "U13P",
+     "endast_tabell": true
+    },
+    {
+     "id": "22408",
+     "serie": "U13P Grupp A Syd",
+     "kategori": "U13P",
+     "endast_tabell": true
+    },
+    {
+     "id": "22409",
+     "serie": "U13P Grupp B nord",
+     "kategori": "U13P",
+     "endast_tabell": true
+    },
+    {
+     "id": "22411",
+     "serie": "U13P Grupp C nord",
+     "kategori": "U13P",
+     "endast_tabell": true
+    },
+    {
+     "id": "22412",
+     "serie": "U13P Grupp C syd",
+     "kategori": "U13P",
+     "endast_tabell": true
+    },
+    {
+     "id": "21724",
+     "serie": "U13P Röd grupp 2",
+     "kategori": "U13P",
+     "endast_tabell": true
+    },
+    {
+     "id": "21726",
+     "serie": "U13P Röd grupp 4",
+     "kategori": "U13P",
+     "endast_tabell": true
+    },
+    {
+     "id": "22410",
+     "serie": "U13P Grupp B syd",
+     "kategori": "U13P",
+     "endast_tabell": true
+    },
+    {
+     "id": "21720",
+     "serie": "U13P Blå grupp 2",
+     "kategori": "U13P",
+     "endast_tabell": true
+    },
+    {
+     "id": "21722",
+     "serie": "U13P Blå grupp 4",
+     "kategori": "U13P",
+     "endast_tabell": true
+    },
+    {
+     "id": "21723",
+     "serie": "U13P Röd grupp 1",
+     "kategori": "U13P",
+     "endast_tabell": true
+    },
+    {
+     "id": "21725",
+     "serie": "U13P Röd grupp 3",
+     "kategori": "U13P",
+     "endast_tabell": true
+    },
+    {
+     "id": "22233",
+     "serie": "U13P DM Blå Grupp 1",
+     "kategori": "U13P",
+     "endast_tabell": true
+    },
+    {
+     "id": "22234",
+     "serie": "U13P DM Blå Grupp 2",
+     "kategori": "U13P",
+     "endast_tabell": true
+    },
+    {
+     "id": "22235",
+     "serie": "U13P DM Blå Grupp 3",
+     "kategori": "U13P",
+     "endast_tabell": true
+    },
+    {
+     "id": "22236",
+     "serie": "U13P DM Blå Grupp 4",
+     "kategori": "U13P",
+     "endast_tabell": true
+    },
+    {
+     "id": "22237",
+     "serie": "U13P DM Blå Grupp 5",
+     "kategori": "U13P",
+     "endast_tabell": true
+    },
+    {
+     "id": "22238",
+     "serie": "U13P DM Röd Grupp 1",
+     "kategori": "U13P",
+     "endast_tabell": true
+    },
+    {
+     "id": "22239",
+     "serie": "U13P DM Röd Grupp 2",
+     "kategori": "U13P",
+     "endast_tabell": true
+    },
+    {
+     "id": "22240",
+     "serie": "U13P DM Röd Grupp 3",
+     "kategori": "U13P",
+     "endast_tabell": true
+    },
+    {
+     "id": "22456",
+     "serie": "U13P DM slutspel A",
+     "kategori": "U13P",
+     "endast_tabell": true
+    },
+    {
+     "id": "22457",
+     "serie": "U13P DM slutspel B",
+     "kategori": "U13P",
+     "endast_tabell": true
+    },
+    {
+     "id": "22458",
+     "serie": "U13P DM slutspel C",
+     "kategori": "U13P",
+     "endast_tabell": true
+    },
+    {
+     "id": "22459",
+     "serie": "U13P DM slutspel D",
+     "kategori": "U13P",
+     "endast_tabell": true
+    },
+    {
+     "id": "22460",
+     "serie": "U13P DM slutspel E",
+     "kategori": "U13P",
+     "endast_tabell": true
+    },
+    {
+     "id": "22461",
+     "serie": "U13P DM slutspel F",
+     "kategori": "U13P",
+     "endast_tabell": true
     }
    ]
   },
@@ -572,6 +740,24 @@
      "serie": "U15 Uppland DM",
      "kategori": "U15P",
      "endast_tabell": false
+    },
+    {
+     "id": "21825",
+     "serie": "U13 Gul Uppland",
+     "kategori": "U13P",
+     "endast_tabell": true
+    },
+    {
+     "id": "21823",
+     "serie": "U13 P Uppland",
+     "kategori": "U13P",
+     "endast_tabell": true
+    },
+    {
+     "id": "21824",
+     "serie": "U13 Röd Uppland",
+     "kategori": "U13P",
+     "endast_tabell": true
     }
    ]
   },
@@ -607,6 +793,12 @@
      "serie": "DM U15",
      "kategori": "U15P",
      "endast_tabell": false
+    },
+    {
+     "id": "21828",
+     "serie": "U13 P Södermanland",
+     "kategori": "U13P",
+     "endast_tabell": true
     }
    ]
   },
@@ -677,6 +869,42 @@
      "id": "22473",
      "serie": "U18 Regional Herr Fortsättning Vår Östra",
      "kategori": "U18H",
+     "endast_tabell": false
+    },
+    {
+     "id": "22447",
+     "serie": "U20 Herr Allettan Östra",
+     "kategori": "U20H",
+     "endast_tabell": false
+    },
+    {
+     "id": "22450",
+     "serie": "U20 Herr Division 1 Östra fortsättning",
+     "kategori": "U20H",
+     "endast_tabell": false
+    },
+    {
+     "id": "21687",
+     "serie": "U20H Division 1 Östra A",
+     "kategori": "U20H",
+     "endast_tabell": false
+    },
+    {
+     "id": "21688",
+     "serie": "U20H Division 1 Östra B",
+     "kategori": "U20H",
+     "endast_tabell": false
+    },
+    {
+     "id": "22446",
+     "serie": "U20 Herr Regional Fortsättning Östra",
+     "kategori": "U20H",
+     "endast_tabell": false
+    },
+    {
+     "id": "21272",
+     "serie": "U20H Regional Öst",
+     "kategori": "U20H",
      "endast_tabell": false
     }
    ]

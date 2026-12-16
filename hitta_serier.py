@@ -5,7 +5,7 @@
     python hitta_serier.py --lagg-till        # lägger bara till nya serier i befintliga serier.json
                                               # (används av morgonkörningen)
 
-Går igenom distriktets meny på swehockey, plockar ut ungdomsligorna (U14-U16 pojkar och flickor)
+Går igenom distriktets meny på swehockey, plockar ut ungdomsligorna (U13-U16 pojkar och flickor)
 och listar säsongens grupper i varje liga. Cuper, träningsmatcher och yngre åldrar hoppas över.
 Resultatet sparas i serier.json och läses av uppdateringen.
 """
@@ -21,9 +21,12 @@ DISTRIKT = {
 }
 # Serier som ligger under regionen och inte under något distrikt, men som hör till region Öst
 REGIONSERIER = {"Öst": ["21274", "21271", "22243", "22242", "21267", "21742", "21741"]}
-# Regionens U18-ligor (U18 Div 1 och U18 Regional i regionmenyn). Varje ligas sida listar ligans
-# alla grupper - nya grupper där läggs till av sig själva. Byts ut när säsongen byts.
-REGIONLIGOR = {"Öst": ["21274", "22243"]}
+# Regionens juniorligor per åldersklass (U18/U20 Div 1 och Regional i regionmenyn). Varje ligas sida
+# listar ligans alla grupper - nya grupper där läggs till av sig själva. Byts ut när säsongen byts.
+REGIONLIGOR = {"Öst": {"U18H": ["21274", "22243"], "U20H": ["22447", "22446"]}}
+# Yngsta åldern som tas med, och åldrar utan spelarstatistik på swehockey (bara tabell och schema)
+YNGST = 13
+ENDAST_TABELL = ("U13", "U14")
 
 SASONG = "2026-27"
 NAVORD = {"Schedule & Results", "Live", "Overview", "Schedule", "Standings", "Tot/H/A"}
@@ -87,14 +90,15 @@ def ligans_grupper(gid, foljd=True):
     return grupper
 
 
-def regionligans_grupper(gid):
-    """U18-grupperna i en regionligas trädmeny (regionsidorna saknar säsongsrubriker i trädet)."""
+def regionligans_grupper(gid, alder="18"):
+    """U18- eller U20-grupperna i en regionligas trädmeny (regionsidorna saknar säsongsrubriker i trädet).
+    Ligans egen sida kan vara länkad som Live eller Schedule i stället för Overview."""
     t = swehockey.get(f"/ScheduleAndResults/Overview/{gid}")
     grupper = []
     for typ, id_, namn in re.findall(r'<li class="\w+Item list-group-item[^"]*">\s*(?:<[^a][^>]*>\s*)*'
                                      r'<a href="/ScheduleAndResults/(\w+)/(\d+)">\s*([^<]*?)\s*</a>', t):
         namn = text(namn)
-        if typ != "Overview" or namn in NAVORD or SKIPPA.search(namn) or not re.match(r"\s*U\s?18", namn):
+        if namn in NAVORD or SKIPPA.search(namn) or not re.match(rf"\s*U\s?{alder}", namn):
             continue
         if id_ not in [g[0] for g in grupper]:
             grupper.append((id_, namn))
@@ -119,7 +123,7 @@ def main():
     for d in args.distrikt:
         info = DISTRIKT[d]
         ligor = [(gid, namn) for gid, namn in distriktsmeny(info["id"])
-                 if kategori(namn) and not SKIPPA.search(namn) and int(kategori(namn)[1:3]) >= 14]
+                 if kategori(namn) and not SKIPPA.search(namn) and int(kategori(namn)[1:3]) >= YNGST]
         grupper = []
         for gid, liganamn in ligor:
             for id_, namn in ligans_grupper(gid):
@@ -127,26 +131,29 @@ def main():
                 if not kat or SKIPPA.search(namn) or id_ in [g["id"] for g in grupper]:
                     continue
                 grupper.append({"id": id_, "serie": namn, "kategori": kat,
-                                "endast_tabell": kat.startswith("U14")})
+                                "endast_tabell": kat.startswith(ENDAST_TABELL)})
         if grupper:
             resultat["distrikt"][d] = {"region": info["region"], "grupper": grupper}
         skriv_ut(d, grupper, f"{len(ligor)} ligor, ")
 
-    # U18-serierna spelas på regionnivå och ligger inte under något distrikt
+    # U18- och U20-serierna spelas på regionnivå och ligger inte under något distrikt
     kanda = {g["id"]: g["serie"] for g in hockeydata.las_sasong(SASONG)[1]}
     for region in sorted(set(REGIONSERIER) | set(REGIONLIGOR)):
-        hittade = {}
-        for liga in REGIONLIGOR.get(region, []):
-            try:
-                hittade.update(regionligans_grupper(liga))
-            except Exception as fel:
-                print(f"Kunde inte läsa regionligan {liga}: {fel}")
+        hittade, kat_for = {}, {id_: "U18H" for id_ in REGIONSERIER.get(region, [])}
+        for kat, ligor in REGIONLIGOR.get(region, {}).items():
+            for liga in ligor:
+                try:
+                    for id_, namn in regionligans_grupper(liga, kat[1:3]):
+                        hittade.setdefault(id_, namn)
+                        kat_for.setdefault(id_, kat)
+                except Exception as fel:
+                    print(f"Kunde inte läsa regionligan {liga}: {fel}")
         ids = list(REGIONSERIER.get(region, [])) + [i for i in hittade if i not in REGIONSERIER.get(region, [])]
         grupper = []
         for id_ in ids:
             # Behåll namnet vi redan har; nya grupper får namnet från swehockeys meny
             namn = kanda.get(id_) or hittade.get(id_) or dict(ligans_grupper(id_)).get(id_) or id_
-            grupper.append({"id": id_, "serie": namn, "kategori": "U18H", "endast_tabell": False})
+            grupper.append({"id": id_, "serie": namn, "kategori": kat_for[id_], "endast_tabell": False})
         resultat["distrikt"][f"Region {region}"] = {"region": region, "grupper": grupper}
         skriv_ut(f"Region {region}", grupper)
     if args.lagg_till and os.path.exists(args.ut):
