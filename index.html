@@ -297,6 +297,10 @@ button{font:inherit;color:inherit;}
 .filter-panel[hidden]{display:none;}
 /* ---------- Kalender (kommande matcher i favoritserierna) ---------- */
 .kal-head{display:flex;align-items:baseline;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;margin-bottom:12px;}
+/* Kalenderns rubrik och valet Favoritserier/Favoritlag ligger kvar overst nar man scrollar i listan
+   (--kal-top = hojden pa det som redan ar fast ovanfor: huvudet, pa mobil aven vy-valen) */
+#kalenderSection .kal-head{position:sticky;top:var(--kal-top, 0px);z-index:14;background:var(--bg);
+  padding:8px 0;margin-top:-8px;box-shadow:0 1px 0 var(--border);}
 .kal-head h2{font-size:20px;}
 .kal-head p{font-size:13px;color:var(--text-muted);margin:0;}
 .kal-favs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px;}
@@ -2708,13 +2712,23 @@ const KAL_SPELADE_STEG = 40;
 let kalSpeladeGrans = KAL_SPELADE_STEG;
 let kalScrollaTillNu = true;
 let kalSparadScroll = null; // var man var i kalendern nar man klickade sig vidare (for bakat-knappen)
-function kalStickyHojd(){
-  // Det som ligger fast overst: huvudet, pa mobil aven vy-valen, pa dator summeringsraden
+function kalFastOvanfor(){
+  // Det som ligger fast ovanfor kalendern: huvudet, pa mobil aven vy-valen, pa dator summeringsraden
   let h = document.querySelector('.topbar').getBoundingClientRect().height;
-  if (matchMedia('(max-width:860px)').matches) h += document.getElementById('rail').offsetHeight;
+  if (matchMedia('(max-width:860px)').matches) h += document.getElementById('rail').offsetHeight - 1;
   else { const sb = document.querySelector('.summary-bar'); if (sb && sb.offsetHeight) h += sb.offsetHeight; }
-  return h + 18;
+  return h;
 }
+function kalStickyHojd(){
+  // ...plus kalenderns egen fasta rubrikrad
+  const head = document.querySelector('#kalenderSection .kal-head');
+  return kalFastOvanfor() + (head ? head.offsetHeight : 0) + 12;
+}
+function kalSattTopp(){
+  const el = document.getElementById('kalenderSection');
+  if (el && !el.hidden) el.style.setProperty('--kal-top', kalFastOvanfor() + 'px');
+}
+window.addEventListener('resize', kalSattTopp);
 function renderKalender(){
   const el = document.getElementById('kalenderSection');
   el.innerHTML = '';
@@ -2743,6 +2757,7 @@ function renderKalender(){
   const lista = g => ((g.matcher && g.matcher.spelade) || []).map(m => [m, true])
     .concat(((g.matcher && g.matcher.kommande) || []).map(m => [m, false]));
   el.appendChild(head);
+  kalSattTopp();
 
   const tom = (rubrik, text) => {
     el.insertAdjacentHTML('beforeend', `<div class="table-card"><div class="empty-state"><div class="big">${rubrik}</div>${text}</div></div>`);
