@@ -13,27 +13,27 @@
   },
   "2026-27": {
    "uppdaterad": "2026-12-16",
-   "tid": "10:25",
+   "tid": "11:42",
    "distrikt": [
     {
      "namn": "Stockholm",
      "fil": "stockholm.json",
-     "grupper": 89
+     "grupper": 117
     },
     {
      "namn": "Uppland",
      "fil": "uppland.json",
-     "grupper": 5
+     "grupper": 8
     },
     {
      "namn": "Södermanland",
      "fil": "sodermanland.json",
-     "grupper": 5
+     "grupper": 6
     },
     {
      "namn": "Region Öst",
      "fil": "region-ost.json",
-     "grupper": 11
+     "grupper": 17
     }
    ]
   }
