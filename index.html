@@ -1617,8 +1617,12 @@ function renderFilters(){
       if (!lagRader.has(id)) lagRader.set(id, { lag: kanon, kategori: g.kategori, nycklar: allaNycklar.get(id) });
     });
   });
+  // Bokstavsordning pa klubben och sedan aldern, yngst forst. Numrerade lag ("Boo HC 1", "Boo HC 2")
+  // sorteras som klubben, sa att de hamnar bland klubbens ovriga lag i ratt alder.
+  const klubb = n => n.replace(/\s+\d+$/, '');
   const lagLista = [...lagRader.values()].sort((a, b) =>
-    a.lag.localeCompare(b.lag, 'sv') || kategoriOrdning(a.kategori) - kategoriOrdning(b.kategori));
+    klubb(a.lag).localeCompare(klubb(b.lag), 'sv') || kategoriOrdning(a.kategori) - kategoriOrdning(b.kategori)
+    || a.lag.localeCompare(b.lag, 'sv', { numeric: true }));
   buildDropdown('#ddLag .dropdown-toggle', '.dropdown-panel', lagLista.map(({ lag, kategori, nycklar }) => ({
     key: lag + '||' + kategori,
     checked: nycklar.some(k => !excluded.has(k)),
