@@ -57,7 +57,8 @@ export function tolkaSchema(html) {
   const ut = [];
   let datum = null;
   for (const [, tr] of html.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)) {
-    const celler = [...tr.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map(c => text(c[1]));
+    // Matchens kommentar (<br /><i>Semifinal 1</i>) efter bortalaget hör inte till lagnamnet
+    const celler = [...tr.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map(c => text(c[1].replace(/<br\s*\/?>\s*<i>[\s\S]*?<\/i>/g, '')));
     if (!celler.length) continue;
     const d = celler.slice(0, 3).find(c => /^\d{4}-\d{2}-\d{2}/.test(c));
     if (d) datum = d.slice(0, 10);
@@ -302,6 +303,13 @@ export default {
     ctx.waitUntil(bevaka(env).then(r => console.log('runda', JSON.stringify(r))));
   },
   async fetch(request, env, ctx) {
+    // API-svaren är data till sidan, inte sidor - be sökmotorer att inte indexera dem
+    const svar = await this.svara(request, env, ctx);
+    const ut = new Response(svar.body, svar);
+    ut.headers.set('X-Robots-Tag', 'noindex');
+    return ut;
+  },
+  async svara(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === '/api/live') return svaraLive(env);
     if (url.pathname === '/api/region') return svaraRegion(request);

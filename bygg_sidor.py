@@ -43,9 +43,14 @@ def datum(d):
     return s + (f" {m.group(4)}" if m.group(4) and m.group(4) != "00:00" else "")
 
 
+# Platshållare innan lagen är klara: "PL. 5 U16P Blå Grupp 1", "P 3 U16F Grupp Röd", "V. Semifinal 1",
+# "F. Plats 5-8 match 1", "Vinnare Semi 1", "Förl 2". De får inga lagsidor (sidorna försvinner annars
+# när lagen blir kända, och sökmotorerna hittar 404:or).
+PLATSHALLARE = re.compile(r"^(PL\.|P\s?\d+\s+U\d|[VF]\.\s|Vinnare\b|Förl(orare)?\b)", re.I)
+
+
 def riktigt_lag(namn):
-    # Kvalserier har platshållare som "PL. 5 U16P Blå Grupp 1" innan lagen är klara
-    return bool(namn) and not namn.startswith("PL.")
+    return bool(namn) and not PLATSHALLARE.match(namn)
 
 
 CSS = """

@@ -127,7 +127,10 @@ def schedule(gid):
     kommande: ["datum tid", hemma, borta, arena] (närmast först)"""
     spelade, kommande, date = [], [], None
     for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", content(get(f"/ScheduleAndResults/Schedule/{gid}")), flags=re.S):
-        cells = [clean(c) for c in re.findall(r"<td[^>]*>(.*?)</td>", tr, flags=re.S)]
+        # Matchens kommentar ("U16P DM Semifinal 1", "Uppskjuten, ny tid kommer") står efter bortalaget
+        # som <br /><i>...</i> i samma cell - den hör inte till lagnamnet
+        cells = [clean(re.sub(r"<br\s*/?>\s*<i>.*?</i>", "", c, flags=re.S))
+                 for c in re.findall(r"<td[^>]*>(.*?)</td>", tr, flags=re.S)]
         if not cells:
             continue
         # Vissa serier har en Round-kolumn först, och datum står ibland bara på dagens första match
