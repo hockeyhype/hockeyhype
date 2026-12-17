@@ -13,7 +13,7 @@
   },
   "2026-27": {
    "uppdaterad": "2026-12-17",
-   "tid": "03:06",
+   "tid": "10:47",
    "distrikt": [
     {
      "namn": "Stockholm",
@@ -417,7 +417,7 @@
     {
      "namn": "Gästrikland",
      "fil": "gastrikland.json",
-     "grupper": 6,
+     "grupper": 8,
      "region": "Väst",
      "ids": [
       "21815",
@@ -425,7 +425,9 @@
       "21826",
       "22599",
       "22600",
-      "21843"
+      "21843",
+      "22608",
+      "22609"
      ]
     },
     {

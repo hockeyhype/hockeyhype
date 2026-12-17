@@ -1917,6 +1917,18 @@
      "serie": "U13 Gästrikland",
      "kategori": "U13P",
      "endast_tabell": true
+    },
+    {
+     "id": "22608",
+     "serie": "U14 Forts. A",
+     "kategori": "U14P",
+     "endast_tabell": true
+    },
+    {
+     "id": "22609",
+     "serie": "U14 Forts. B",
+     "kategori": "U14P",
+     "endast_tabell": true
     }
    ]
   },
