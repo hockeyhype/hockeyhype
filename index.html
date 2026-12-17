@@ -666,6 +666,7 @@ tr.favorit-lag-rad td{background:var(--accent-soft);}
 .mv-res.live{color:#C8102E;}
 .mv-res .mv-vs{font-family:"Karla";font-size:14px;text-transform:uppercase;font-weight:700;color:var(--text-faint);}
 .mv-status{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted);}
+.mv-klocka{font-family:"Oswald";font-size:17px;font-weight:600;line-height:1;color:var(--text);font-variant-numeric:tabular-nums;letter-spacing:.02em;}
 .mv-perioder{font-size:12px;color:var(--text-faint);font-variant-numeric:tabular-nums;}
 .mv-info{margin-top:10px;text-align:center;font-size:12px;color:var(--text-muted);}
 .mv-flikar{display:flex;gap:4px;margin-bottom:14px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;box-shadow:inset 0 -1px 0 var(--border);}
@@ -3627,7 +3628,7 @@ function renderMatchVy(){
   // Under match: ställningen från matchsidan (samma källa som händelserna, hämtas varje minut) om den
   // finns - workerns läge (/api/live) kan ligga några minuter efter och visa 0-0 fast målet syns nedanför
   const liveVisa = !spelad && d && d.h != null
-    ? { h: d.h, b: d.b, status: d.status, klar: d.klar, period: (d.perioder || []).length,
+    ? { h: d.h, b: d.b, status: d.status, klar: d.klar, period: (d.perioder || []).length, klocka: d.klocka || null,
         perioder: (d.perioder || []).map(p => p.join('-')).join(', ') }
     : live;
   const hm = spelad ? rad[3] : liveVisa ? liveVisa.h : null;
@@ -3647,6 +3648,7 @@ function renderMatchVy(){
       <button type="button" class="mv-lag" data-lag="h">${lagLogoHtml(f.hemma)}<span>${esc(f.hemma)}</span></button>
       <div class="mv-mitt">
         <div class="mv-res${liveVisa && !liveVisa.klar && !/finished/i.test(liveVisa.status || '') ? ' live' : ''}">${hm != null ? `${hm}<span>–</span>${bm}` : '<span class="mv-vs">vs</span>'}</div>
+        ${liveVisa && liveVisa.klocka && !liveVisa.klar ? `<div class="mv-klocka" title="Speltid i perioden">${esc(liveVisa.klocka)}</div>` : ''}
         ${statusHtml}
         ${perioder ? `<div class="mv-perioder">(${esc(perioder)})</div>` : ''}
       </div>

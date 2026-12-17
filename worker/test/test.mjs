@@ -1,7 +1,7 @@
 // Kör: node worker/test/test.mjs   (inga beroenden)
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
-import { tolkaSchema, tolkaMatch, bevaka, tolkaLivevy, tolkaHelMatch, regionForBesokare } from '../src/index.js';
+import { tolkaSchema, tolkaMatch, bevaka, tolkaLivevy, tolkaHelMatch, regionForBesokare, matchKlocka } from '../src/index.js';
 
 const fil = n => readFileSync(new URL(`./fixtures/${n}`, import.meta.url), 'utf8');
 
@@ -137,4 +137,13 @@ assert.equal(regionForBesokare({ country: 'SE', regionCode: 'SE-BD' }), 'Norr');
 assert.equal(regionForBesokare({ country: 'SE', regionCode: 'W' }), 'Väst');
 assert.equal(regionForBesokare({ country: 'NO', regionCode: '03' }), null);
 assert.equal(regionForBesokare(undefined), null);
+// Matchklockan ur liveöversikten
+{
+  const lv = fil('livevy-pagar.html');
+  const rad = tolkaLivevy(lv).find(r => /\(08:39\)/.test(r.status));
+  assert.equal(matchKlocka(lv, rad.id), '08:39');
+  assert.equal(matchKlocka(lv, rad.id, { klar: true }), null);
+  assert.equal(matchKlocka(lv, '999'), null);
+  assert.equal(matchKlocka('', rad.id), null);
+}
 console.log('alla tester ok');

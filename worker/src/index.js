@@ -255,6 +255,15 @@ async function svaraLive(env) {
   });
 }
 
+// Speltiden i perioden ur liveöversikten, bara medan matchen pågår (inte i paus eller efter slutsignalen)
+export function matchKlocka(livevyHtml, id, m = {}) {
+  if (!livevyHtml || m.klar) return null;
+  const rad = tolkaLivevy(livevyHtml).find(r => r.id === String(id));
+  if (!rad || rad.klar || statusSlag(rad.status) !== 'spel' && statusSlag(rad.status) !== 'forl') return null;
+  const k = rad.status.match(/\((\d{1,2}:\d{2})\)\s*$/);
+  return k ? k[1] : null;
+}
+
 async function svaraMatch(env, id, ctx) {
   const fel = (status, text) => new Response(text, { status, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
   if (!/^\d{5,9}$/.test(id)) return fel(400, 'ogiltigt id');
@@ -267,9 +276,14 @@ async function svaraMatch(env, id, ctx) {
   const k = Object.values(lage.matcher).find(m => m.id === id);
   if (!k) return fel(404, 'matchen bevakas inte');
   try {
-    const [ev, lu] = await Promise.all([hamta(`${SWEHOCKEY}/Game/Events/${id}`), hamta(`${SWEHOCKEY}/Game/LineUps/${id}`).catch(() => '')]);
+    const [ev, lu, lv] = await Promise.all([
+      hamta(`${SWEHOCKEY}/Game/Events/${id}`),
+      hamta(`${SWEHOCKEY}/Game/LineUps/${id}`).catch(() => ''),
+      // Matchklockan finns bara i seriens liveöversikt ("2nd period (08:39)"), inte på matchsidan
+      hamta(`${SWEHOCKEY}/StatPage/Live/${k.serie}/`).catch(() => '')]);
     const m = tolkaHelMatch(ev, lu, id, k.serie);
     if (!m.hemma) return fel(404, 'ingen matchsida');
+    m.klocka = matchKlocka(lv, id, m);
     const svar = new Response(JSON.stringify(m), {
       headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=60', 'Access-Control-Allow-Origin': '*' },
     });
