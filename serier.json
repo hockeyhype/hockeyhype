@@ -906,6 +906,12 @@
      "serie": "U20H Regional Öst",
      "kategori": "U20H",
      "endast_tabell": false
+    },
+    {
+     "id": "21268",
+     "serie": "U19 Dam Östra",
+     "kategori": "U19F",
+     "endast_tabell": false
     }
    ]
   },
@@ -1823,6 +1829,12 @@
      "serie": "U16 Regional Pojk Syd",
      "kategori": "U16P",
      "endast_tabell": false
+    },
+    {
+     "id": "21788",
+     "serie": "U19 Dam Regional Syd",
+     "kategori": "U19F",
+     "endast_tabell": false
     }
    ]
   },
@@ -2337,6 +2349,24 @@
      "id": "21966",
      "serie": "U13-16 Flick Södra Region Norr",
      "kategori": "U16F",
+     "endast_tabell": false
+    },
+    {
+     "id": "21778",
+     "serie": "U19 Dam Regional Norr Norra",
+     "kategori": "U19F",
+     "endast_tabell": false
+    },
+    {
+     "id": "21779",
+     "serie": "U19 Dam Regional Norr Södra",
+     "kategori": "U19F",
+     "endast_tabell": false
+    },
+    {
+     "id": "21810",
+     "serie": "U19 Dam Regional Norr Utbyten",
+     "kategori": "U19F",
      "endast_tabell": false
     }
    ]

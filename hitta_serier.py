@@ -42,13 +42,14 @@ REGIONSERIER = {"Öst": ["21274", "21271", "22243", "22242", "21267", "21742", "
 # Regionens juniorligor per åldersklass (U18/U20 Div 1 och Regional i regionmenyn). Varje ligas sida
 # listar ligans alla grupper - nya grupper där läggs till av sig själva. Byts ut när säsongen byts.
 REGIONLIGOR = {
-    "Öst": {"U18H": ["21274", "22243"], "U20H": ["22447", "22446"]},
+    "Öst": {"U18H": ["21274", "22243"], "U20H": ["22447", "22446"], "U19F": ["21268"]},
     # Syd: U18 Ettan/Div 1, Regional och Div 2, U20 Div 1 och U16 Regional Pojk. Menyns "U20 Regional"
     # pekar på en äldre säsong (J20) och är inte med.
-    "Syd": {"U18H": ["22497", "22558", "22536"], "U20H": ["21566"], "U16P": ["21144"]},
+    "Syd": {"U18H": ["22497", "22558", "22536"], "U20H": ["21566"], "U16P": ["21144"], "U19F": ["21788"]},
     # Norr: U13-U16 spelas i regionens egna ligor. Ingen U15-serie 2026-27 (menyn pekar på 2025-26).
     "Norr": {"U18H": ["22549", "22601"], "U20H": ["22453"], "U16P": ["21678", "22438"], "U14P": ["21684"],
-             "U13P": ["21668"], "U16F": ["21975"]},
+             "U13P": ["21668"], "U16F": ["21975"], "U19F": ["21778"]},
+    # Väst: ingen U19 Dam Regional 2026-27 (menyn pekar på 2025-26)
     "Väst": {"U18H": ["21555", "22267"], "U20H": ["21552", "21053"], "U16P": ["21235"], "U16F": ["21546"]},
     # Nationella serier (swehockeys meny "Nationell"): U20 och U18 Nationell med SM-slutspel, U16 SM-slutspel
     # och U19 Dam Nationell
