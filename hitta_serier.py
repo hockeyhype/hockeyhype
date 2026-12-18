@@ -50,7 +50,21 @@ REGIONLIGOR = {
     "Norr": {"U18H": ["22549", "22601"], "U20H": ["22453"], "U16P": ["21678", "22438"], "U14P": ["21684"],
              "U13P": ["21668"], "U16F": ["21975"]},
     "Väst": {"U18H": ["21555", "22267"], "U20H": ["21552", "21053"], "U16P": ["21235"], "U16F": ["21546"]},
+    # Nationella serier (swehockeys meny "Nationell"): U20 och U18 Nationell med SM-slutspel, U16 SM-slutspel
+    # och U19 Dam Nationell
+    "Nationell": {"U20H": ["20964"], "U18H": ["22474"], "U16P": ["22432"], "U19F": ["21000"]},
 }
+# Serier vars namn inte säger åldern - id: (kategori, namn på sidan). TV-pucken spelas av distriktslag
+# med 16-åringar (födda 2011 säsongen 2026-27).
+NAMNGIVNA_SERIER = {"Nationell": {
+    "22401": ("U20H", "Play Off till U20 Nationell"),
+    "21878": ("U16P", "TV-pucken Pojkar Grupp A"), "21879": ("U16P", "TV-pucken Pojkar Grupp B"),
+    "21880": ("U16P", "TV-pucken Pojkar Grupp C"), "21881": ("U16P", "TV-pucken Pojkar Grupp D"),
+    "21882": ("U16P", "TV-pucken Pojkar Slutspel"),
+    "21932": ("U16F", "TV-pucken Flickor Grupp A"), "21933": ("U16F", "TV-pucken Flickor Grupp B"),
+    "21934": ("U16F", "TV-pucken Flickor Grupp C"), "21935": ("U16F", "TV-pucken Flickor Grupp D"),
+    "21936": ("U16F", "TV-pucken Flickor Slutspel"),
+}}
 # Yngsta åldern som tas med, och åldrar utan spelarstatistik på swehockey (bara tabell och schema)
 YNGST = 13
 ENDAST_TABELL = ("U13", "U14")
@@ -64,7 +78,7 @@ def kategori(namn):
     """Som _kategori, men serier som heter "Flickor" är flickserier, och U18 och U20 (juniorer) är
     annars alltid herr."""
     k = _kategori(namn)
-    if k and k[-1] == "P" and re.search(r"flick", namn, re.I):
+    if k and k[-1] == "P" and re.search(r"flick|\bdam\b", namn, re.I):
         return f"{k[:3]}F"
     return f"{k[:3]}H" if k and k[-1] == "P" and int(k[1:3]) >= 17 else k
 
@@ -180,8 +194,10 @@ def main():
 
     # U18- och U20-serierna spelas på regionnivå och ligger inte under något distrikt
     kanda = {g["id"]: g["serie"] for g in hockeydata.las_sasong(SASONG)[1]}
-    for region in sorted(set(REGIONSERIER) | set(REGIONLIGOR)):
+    for region in sorted(set(REGIONSERIER) | set(REGIONLIGOR) | set(NAMNGIVNA_SERIER)):
         hittade, kat_for = {}, {id_: "U18H" for id_ in REGIONSERIER.get(region, [])}
+        for id_, (kat, namn) in NAMNGIVNA_SERIER.get(region, {}).items():
+            hittade[id_], kat_for[id_] = namn, kat
         for kat, ligor in REGIONLIGOR.get(region, {}).items():
             for liga in ligor:
                 try:

@@ -2340,6 +2340,131 @@
      "endast_tabell": false
     }
    ]
+  },
+  "Region Nationell": {
+   "region": "Nationell",
+   "grupper": [
+    {
+     "id": "22401",
+     "serie": "Play Off till U20 Nationell",
+     "kategori": "U20H",
+     "endast_tabell": false
+    },
+    {
+     "id": "21878",
+     "serie": "TV-pucken Pojkar Grupp A",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "21879",
+     "serie": "TV-pucken Pojkar Grupp B",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "21880",
+     "serie": "TV-pucken Pojkar Grupp C",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "21881",
+     "serie": "TV-pucken Pojkar Grupp D",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "21882",
+     "serie": "TV-pucken Pojkar Slutspel",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "21932",
+     "serie": "TV-pucken Flickor Grupp A",
+     "kategori": "U16F",
+     "endast_tabell": false
+    },
+    {
+     "id": "21933",
+     "serie": "TV-pucken Flickor Grupp B",
+     "kategori": "U16F",
+     "endast_tabell": false
+    },
+    {
+     "id": "21934",
+     "serie": "TV-pucken Flickor Grupp C",
+     "kategori": "U16F",
+     "endast_tabell": false
+    },
+    {
+     "id": "21935",
+     "serie": "TV-pucken Flickor Grupp D",
+     "kategori": "U16F",
+     "endast_tabell": false
+    },
+    {
+     "id": "21936",
+     "serie": "TV-pucken Flickor Slutspel",
+     "kategori": "U16F",
+     "endast_tabell": false
+    },
+    {
+     "id": "20964",
+     "serie": "U20 Herr Nationell Södra",
+     "kategori": "U20H",
+     "endast_tabell": false
+    },
+    {
+     "id": "20963",
+     "serie": "U20 Herr Nationell Norra",
+     "kategori": "U20H",
+     "endast_tabell": false
+    },
+    {
+     "id": "22158",
+     "serie": "U20 SM-slutspel",
+     "kategori": "U20H",
+     "endast_tabell": false
+    },
+    {
+     "id": "22474",
+     "serie": "U18 Herr Nationell Norra",
+     "kategori": "U18H",
+     "endast_tabell": false
+    },
+    {
+     "id": "22475",
+     "serie": "U18 Herr Nationell Södra",
+     "kategori": "U18H",
+     "endast_tabell": false
+    },
+    {
+     "id": "22476",
+     "serie": "U18 Herr SM-slutspel",
+     "kategori": "U18H",
+     "endast_tabell": false
+    },
+    {
+     "id": "22432",
+     "serie": "U16 SM Slutspel",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "21000",
+     "serie": "U19 Dam Nationell Norra",
+     "kategori": "U19F",
+     "endast_tabell": false
+    },
+    {
+     "id": "21001",
+     "serie": "U19 Dam Nationell Södra",
+     "kategori": "U19F",
+     "endast_tabell": false
+    }
+   ]
   }
  }
 }

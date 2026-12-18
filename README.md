@@ -1,6 +1,6 @@
 # Hockeyhype
 
-Tabeller, resultat och spelarstatistik för ungdomshockey i hela Sverige – region Öst, Syd, Väst och Norr (U13–U20, pojkar och flickor), hämtat från [stats.swehockey.se](https://stats.swehockey.se).
+Tabeller, resultat och spelarstatistik för ungdomshockey i hela Sverige – region Öst, Syd, Väst och Norr samt nationella serier (U13–U20, pojkar, flickor och U19 dam), hämtat från [stats.swehockey.se](https://stats.swehockey.se).
 
 Sidan är `index.html`. Datan ligger i `data/` och laddas av sidan när den öppnas:
 
