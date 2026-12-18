@@ -1246,7 +1246,7 @@ function lagetsNamn(lag, kategori){
 }
 function vaxlaFavoritLag(lag, kategori){
   const k = favoritLagNyckel(lag, kategori);
-  if (favoritLag.has(k)) favoritLag.delete(k); else favoritLag.add(k);
+  if (favoritLag.has(k)) favoritLag.delete(k); else { favoritLag.add(k); lasRegion(); }
   try { localStorage.setItem('hockeyhype_favoritlag', JSON.stringify([...favoritLag])); } catch(e){}
   renderTable();
 }
@@ -1262,8 +1262,14 @@ document.addEventListener('click', e => {
   e.stopPropagation(); e.preventDefault();
   vaxlaFavoritLag(b.dataset.favlag, b.dataset.favkat);
 }, true);
+// Den som markerar en favorit stannar i regionen - aven om platsgissningen nasta gang pekar annorstans
+function lasRegion(){
+  let sparad = '';
+  try { sparad = localStorage.getItem(REGION_NYCKEL) || ''; } catch (e) {}
+  if (!sparad && DATAINDEX) sparaRegion(aktivRegion());
+}
 function vaxlaFavorit(id){
-  if (favoritSerier.has(id)) favoritSerier.delete(id); else favoritSerier.add(id);
+  if (favoritSerier.has(id)) favoritSerier.delete(id); else { favoritSerier.add(id); lasRegion(); }
   sparaFavoriter();
   renderTable();
 }
@@ -1383,20 +1389,39 @@ function renderRegionFilter(){
 }
 // Forvald region utifran besokarens lan (workern svarar med Cloudflares ungefarliga plats, inget
 // sparas). Bara om besokaren inte sjalv valt region, och hogst en kort stund - annars Ost.
+// Ger regionen (eller null) - vilken som anvands avgors i valjStartregion nar index ar inlast.
 async function gissaRegion(){
-  if (valdRegion) return;
+  if (valdRegion || harFavoriter()) return null;
   try {
     const styr = new AbortController();
     const t = setTimeout(() => styr.abort(), 1200);
     const svar = await fetch('/api/region', { signal: styr.signal, cache: 'no-store' }).then(r => r.ok ? r.json() : null);
     clearTimeout(t);
-    if (svar && svar.region && !valdRegion) valdRegion = svar.region;
-  } catch (e) {}
+    return (svar && svar.region) || null;
+  } catch (e) { return null; }
+}
+const harFavoriter = () => favoritSerier.size > 0 || favoritLag.size > 0;
+function sparaRegion(region){ try { localStorage.setItem(REGION_NYCKEL, region); } catch (e) {} }
+// Startregion for den som inte sjalv valt: har besokaren favoriter galler deras region (de flesta
+// favoritseriernas, annars Ost - alla favoriter fran fore regionvalet ar i Ost) och den sparas, sa att
+// favoriterna inte forsvinner om platsgissningen (t.ex. i mobilnat) pekar pa en annan region.
+// Utan favoriter: platsgissningen, annars Ost.
+function valjStartregion(gissad){
+  if (valdRegion) return;
+  if (harFavoriter()) {
+    const antal = {};
+    favoritSerier.forEach(id => { const r = regionForSerie(id); if (r) antal[r] = (antal[r] || 0) + 1; });
+    const basta = Object.entries(antal).sort((a, b) => b[1] - a[1])[0];
+    valdRegion = basta ? basta[0] : 'Öst';
+    sparaRegion(valdRegion);
+  } else if (gissad) {
+    valdRegion = gissad;
+  }
 }
 async function bytRegion(region, spara = true){
   if (region === aktivRegion()) return;
   valdRegion = region;
-  if (spara) { try { localStorage.setItem(REGION_NYCKEL, region); } catch (e) {} }
+  if (spara) sparaRegion(region);
   await laddaSasong(currentSeason);
   for (const k in slagarCache) delete slagarCache[k];
   fokusLag = fokusSerie = fokusKategori = fokusMatch = fokusSpelare = null;
@@ -4569,10 +4594,11 @@ function startaLive(){
 (async function starta(){
   const laddar = document.getElementById('laddar');
   try {
-    const [index] = await Promise.all([
+    const [index, gissad] = await Promise.all([
       fetch('data/index.json?v=' + Date.now()).then(r => { if (!r.ok) throw new Error('index'); return r.json(); }),
       gissaRegion()]);
     DATAINDEX = index;
+    valjStartregion(gissad);
     await forberedAdress();
   } catch (e) {
     laddar.innerHTML = '<div class="big">Kunde inte ladda datan</div>Försök ladda om sidan om en stund.';
