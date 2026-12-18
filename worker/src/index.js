@@ -89,7 +89,8 @@ export function tolkaMatch(html) {
 }
 
 async function hamta(url) {
-  const r = await fetch(url, { headers: { 'User-Agent': UA }, cf: { cacheTtl: 0 } });
+  // Tidsgräns: ett hängande svar från swehockey ska inte hålla kvar sidans förfrågan
+  const r = await fetch(url, { headers: { 'User-Agent': UA }, cf: { cacheTtl: 0 }, signal: AbortSignal.timeout(10000) });
   if (!r.ok) throw new Error(`${url}: ${r.status}`);
   return r.text();
 }
@@ -264,6 +265,46 @@ export function matchKlocka(livevyHtml, id, m = {}) {
   return k ? k[1] : null;
 }
 
+// Seriens liveöversikt, sparad 30 sekunder i Cloudflares cache - delas av matchsidorna och kalenderns klockor
+async function livevyCachad(serie, ctx) {
+  const cache = caches.default;
+  const nyckel = new Request(`https://hockeyhype.se/_cache/livevy/${serie}`);
+  const sparad = await cache.match(nyckel);
+  if (sparad) return sparad.text();
+  const html = await hamta(`${SWEHOCKEY}/StatPage/Live/${serie}/`);
+  ctx.waitUntil(cache.put(nyckel, new Response(html, { headers: { 'Cache-Control': 'public, max-age=30' } })));
+  return html;
+}
+
+// Klockorna för pågående matcher i några serier (kalendern): {klockor: {match-id: "08:39"}}
+export function klockorUrLivevy(html, idn) {
+  const ut = {};
+  for (const rad of tolkaLivevy(html)) {
+    if (rad.id && idn.has(rad.id)) {
+      const k = matchKlocka(html, rad.id);
+      if (k) ut[rad.id] = k;
+    }
+  }
+  return ut;
+}
+async function svaraKlockor(env, url, ctx) {
+  const begarda = (url.searchParams.get('serier') || '').split(',').filter(s => /^\d{4,7}$/.test(s));
+  const lage = (await env.LIVE.get('live', { type: 'json', cacheTtl: 30 })) || { matcher: {} };
+  // Bara serier med en pågående match som workern bevakar, högst 12 per förfrågan
+  const pagar = Object.values(lage.matcher).filter(m => m.id && m.h != null && !m.klar && !m.slut);
+  const serier = [...new Set(begarda)].filter(s => pagar.some(m => m.serie === s)).slice(0, 12);
+  const klockor = {};
+  await Promise.all(serier.map(async s => {
+    try {
+      const idn = new Set(pagar.filter(m => m.serie === s).map(m => m.id));
+      Object.assign(klockor, klockorUrLivevy(await livevyCachad(s, ctx), idn));
+    } catch (e) { /* serien hoppas över */ }
+  }));
+  return new Response(JSON.stringify({ klockor }), {
+    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=30', 'Access-Control-Allow-Origin': '*' },
+  });
+}
+
 async function svaraMatch(env, id, ctx) {
   const fel = (status, text) => new Response(text, { status, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
   if (!/^\d{5,9}$/.test(id)) return fel(400, 'ogiltigt id');
@@ -280,7 +321,7 @@ async function svaraMatch(env, id, ctx) {
       hamta(`${SWEHOCKEY}/Game/Events/${id}`),
       hamta(`${SWEHOCKEY}/Game/LineUps/${id}`).catch(() => ''),
       // Matchklockan finns bara i seriens liveöversikt ("2nd period (08:39)"), inte på matchsidan
-      hamta(`${SWEHOCKEY}/StatPage/Live/${k.serie}/`).catch(() => '')]);
+      livevyCachad(k.serie, ctx).catch(() => '')]);
     const m = tolkaHelMatch(ev, lu, id, k.serie);
     if (!m.hemma) return fel(404, 'ingen matchsida');
     m.klocka = matchKlocka(lv, id, m);
@@ -327,6 +368,7 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === '/api/live') return svaraLive(env);
     if (url.pathname === '/api/region') return svaraRegion(request);
+    if (url.pathname === '/api/klockor') return svaraKlockor(env, url, ctx);
     const mm = url.pathname.match(/^\/api\/match\/([^/]+)$/);
     if (mm) return svaraMatch(env, mm[1], ctx);
     return new Response('Not found', { status: 404 });

@@ -332,6 +332,7 @@ button{font:inherit;color:inherit;}
 .kal-rad{display:grid;grid-template-columns:54px minmax(0,1fr);gap:6px 12px;align-items:center;
   background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:10px 14px;margin-bottom:8px;}
 .kal-tid{font-family:"Oswald";font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;grid-row:span 2;}
+.kal-klocka{display:block;margin-top:3px;font-family:"Oswald";font-size:14px;font-weight:600;color:var(--text);font-variant-numeric:tabular-nums;}
 .kal-tid.ej{font-family:"Karla";font-size:10.5px;font-weight:500;color:var(--text-faint);line-height:1.2;}
 .kal-lag{display:flex;align-items:center;gap:8px;min-width:0;}
 .kal-lag .match-team{flex:0 1 auto;cursor:pointer;}
@@ -2949,6 +2950,8 @@ window.addEventListener('resize', kalSattTopp);
 function renderKalender(){
   const el = document.getElementById('kalenderSection');
   el.innerHTML = '';
+  const forraLiveSerier = [...kalLiveSerier].join();
+  kalLiveSerier = new Set();
   const grupper = seasonDataAlla().grupper;
   const favoriter = grupper.filter(g => favoritSerier.has(g.id))
     .sort((a, b) => kategoriOrdning(a.kategori) - kategoriOrdning(b.kategori) || a.serie.localeCompare(b.serie, 'sv'));
@@ -3070,8 +3073,10 @@ function renderKalender(){
     const harTid = tid && tid !== '00:00';
     const fav = lag => favLagSet.has(kanonisktLag(lag, g.kategori) + '||' + g.kategori) ? ' fav' : '';
     const live = spelade ? null : liveFor(g, m);
+    if (live && !live.klar) kalLiveSerier.add(g.id);
+    const klocka = live && !live.klar && live.id ? KLOCKOR[live.id] : null;
     const tidHtml = spelade ? '<span class="kal-tid ej">Slut</span>'
-      : live ? `<span class="kal-tid">${liveStatusHtml(live)}</span>`
+      : live ? `<span class="kal-tid">${liveStatusHtml(live)}${klocka ? `<span class="kal-klocka" title="Speltid i perioden">${esc(klocka)}</span>` : ''}</span>`
       : `<span class="kal-tid${harTid ? '' : ' ej'}">${harTid ? tid : 'Tid ej satt'}</span>`;
     const mitten = spelade ? `<span class="match-score">${m[3]} - ${m[4]}</span>`
       : live ? `<span class="match-score live${live.klar ? ' klar' : ''}">${live.h} - ${live.b}</span>` : '<span class="vs">vs</span>';
@@ -3090,6 +3095,8 @@ function renderKalender(){
   });
   // Favoriterna (serie- eller lagknapparna) ligger precis ovanfor narmast kommande matcher - dar
   // kalendern oppnas - sa att de syns direkt. De scrollar med listan; spelade matcher ligger ovanfor.
+  // Nya pågående matcher i listan: hämta klockorna direkt i stället för att vänta på nästa runda
+  if ([...kalLiveSerier].join() !== forraLiveSerier && kalLiveSerier.size) hamtaKlockor();
   if (forstaKommande) el.insertBefore(favs, forstaKommande);
   else el.appendChild(favs);
   if (!kommande.length) el.insertAdjacentHTML('beforeend', `<div class="empty-hint kal-slut">${search ? 'Inga kommande matcher matchar sökningen.'
@@ -3525,7 +3532,8 @@ function laddaLiveMatch(id, tvinga){
   const e = LIVEMATCH[id];
   if (e && (e.laddar || (!tvinga && Date.now() - e.tid < 55 * 1000))) return;
   LIVEMATCH[id] = { ...(e || {}), laddar: true };
-  fetch(`/api/match/${id}`, { cache: 'no-store' })
+  // Tidsgräns, så att en hängande förfrågan (t.ex. dålig mobiltäckning) inte stoppar uppdateringarna
+  fetch(`/api/match/${id}`, { cache: 'no-store', signal: AbortSignal.timeout(20000) })
     .then(r => r.ok ? r.json() : null)
     .catch(() => null)
     .then(d => {
@@ -4497,6 +4505,24 @@ function liveStatusText(e){
   if (e.period) return 'P' + e.period;
   return 'Live';
 }
+// Matchklockor för pågående matcher i kalendern (från seriernas liveöversikter via workern)
+let KLOCKOR = {};        // match-id -> "08:39"
+let kalLiveSerier = new Set();
+let klockorHamtas = false;
+async function hamtaKlockor(){
+  const serier = [...kalLiveSerier];
+  if (!serier.length || klockorHamtas) { if (!serier.length) KLOCKOR = {}; return; }
+  klockorHamtas = true;
+  try {
+    const svar = await fetch(`/api/klockor?serier=${serier.slice(0, 12).join(',')}`, { cache: 'no-store', signal: AbortSignal.timeout(15000) });
+    if (!svar.ok) return;
+    const ny = (await svar.json()).klockor || {};
+    if (JSON.stringify(ny) === JSON.stringify(KLOCKOR)) return;
+    KLOCKOR = ny;
+    if (currentView === 'kalender') renderTable();
+  } catch (e) { /* ingen worker eller ingen täckning - prova igen nästa runda */ }
+  finally { klockorHamtas = false; }
+}
 function liveStatusHtml(e){
   return `<span class="live-status${e.klar ? ' klar' : ''}" title="${e.perioder ? 'Perioder: ' + e.perioder : ''}">${liveStatusText(e)}</span>`;
 }
@@ -4520,13 +4546,14 @@ function liveBehovs(){
 async function hamtaLive(){
   if (document.hidden || !liveBehovs()) return;
   try {
-    const svar = await fetch('/api/live', { cache: 'no-store' });
+    const svar = await fetch('/api/live', { cache: 'no-store', signal: AbortSignal.timeout(15000) });
     if (!svar.ok) return;
     const data = await svar.json();
     const ny = {};
     (data.matcher || []).forEach(e => { ny[`${e.serie}|${String(e.tid).slice(0, 10)}|${e.hemma}|${e.borta}`] = e; });
     const sig = JSON.stringify(ny);
     if (currentView === 'match') uppdateraLiveMatch();
+    if (currentView === 'kalender') hamtaKlockor();
     if (sig === liveSignatur) return;
     liveSignatur = sig;
     LIVE = ny;

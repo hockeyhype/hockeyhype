@@ -1,7 +1,7 @@
 // Kör: node worker/test/test.mjs   (inga beroenden)
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
-import { tolkaSchema, tolkaMatch, bevaka, tolkaLivevy, tolkaHelMatch, regionForBesokare, matchKlocka } from '../src/index.js';
+import { tolkaSchema, tolkaMatch, bevaka, tolkaLivevy, tolkaHelMatch, regionForBesokare, matchKlocka, klockorUrLivevy } from '../src/index.js';
 
 const fil = n => readFileSync(new URL(`./fixtures/${n}`, import.meta.url), 'utf8');
 
@@ -145,5 +145,7 @@ assert.equal(regionForBesokare(undefined), null);
   assert.equal(matchKlocka(lv, rad.id, { klar: true }), null);
   assert.equal(matchKlocka(lv, '999'), null);
   assert.equal(matchKlocka('', rad.id), null);
+  assert.deepEqual(klockorUrLivevy(lv, new Set([rad.id])), { [rad.id]: '08:39' });
+  assert.deepEqual(klockorUrLivevy(lv, new Set(['1'])), {});
 }
 console.log('alla tester ok');
