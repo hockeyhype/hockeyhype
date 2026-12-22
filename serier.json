@@ -1569,6 +1569,18 @@
      "serie": "U13P Västergötland",
      "kategori": "U13P",
      "endast_tabell": true
+    },
+    {
+     "id": "22613",
+     "serie": "U16P Västra Götaland Grupp C",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "22610",
+     "serie": "U16F Västra Götaland",
+     "kategori": "U16F",
+     "endast_tabell": false
     }
    ]
   },
@@ -1652,6 +1664,18 @@
      "serie": "U13 P Vit",
      "kategori": "U13P",
      "endast_tabell": true
+    },
+    {
+     "id": "22603",
+     "serie": "U16 P Västra Götaland Vår A",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "22604",
+     "serie": "U16 P Västra Götaland Vår B",
+     "kategori": "U16P",
+     "endast_tabell": false
     }
    ]
   },
@@ -1834,6 +1858,42 @@
      "id": "21788",
      "serie": "U19 Dam Regional Syd",
      "kategori": "U19F",
+     "endast_tabell": false
+    },
+    {
+     "id": "22681",
+     "serie": "U20 Herr Division 1 Syd Vår B",
+     "kategori": "U20H",
+     "endast_tabell": false
+    },
+    {
+     "id": "22682",
+     "serie": "U20 Herr Division 1 Syd Vår C",
+     "kategori": "U20H",
+     "endast_tabell": false
+    },
+    {
+     "id": "22683",
+     "serie": "U20 Herr Division 1 Syd Vår D",
+     "kategori": "U20H",
+     "endast_tabell": false
+    },
+    {
+     "id": "22684",
+     "serie": "U20 Herr Division 1 Syd Vår E",
+     "kategori": "U20H",
+     "endast_tabell": false
+    },
+    {
+     "id": "22672",
+     "serie": "U16 Regional Syd Topp Fem",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "22673",
+     "serie": "U16 Regional Syd Vår",
+     "kategori": "U16P",
      "endast_tabell": false
     }
    ]
