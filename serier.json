@@ -1895,6 +1895,12 @@
      "serie": "U16 Regional Syd Vår",
      "kategori": "U16P",
      "endast_tabell": false
+    },
+    {
+     "id": "22680",
+     "serie": "U20 Herr Division 1 Syd Vår A",
+     "kategori": "U20H",
+     "endast_tabell": false
     }
    ]
   },
