@@ -799,6 +799,12 @@
      "serie": "U13 P Södermanland",
      "kategori": "U13P",
      "endast_tabell": true
+    },
+    {
+     "id": "22659",
+     "serie": "U16 P US grupp 2",
+     "kategori": "U16P",
+     "endast_tabell": false
     }
    ]
   },
@@ -1676,6 +1682,42 @@
      "serie": "U16 P Västra Götaland Vår B",
      "kategori": "U16P",
      "endast_tabell": false
+    },
+    {
+     "id": "22694",
+     "serie": "U16 P Division 2 Vår A",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "22695",
+     "serie": "U16 P Division 2 Vår B",
+     "kategori": "U16P",
+     "endast_tabell": false
+    },
+    {
+     "id": "22692",
+     "serie": "U14 P Vår A",
+     "kategori": "U14P",
+     "endast_tabell": true
+    },
+    {
+     "id": "22693",
+     "serie": "U14 P Vår B",
+     "kategori": "U14P",
+     "endast_tabell": true
+    },
+    {
+     "id": "22690",
+     "serie": "U13 P Vår A",
+     "kategori": "U13P",
+     "endast_tabell": true
+    },
+    {
+     "id": "22691",
+     "serie": "U13 P Vår B",
+     "kategori": "U13P",
+     "endast_tabell": true
     }
    ]
   },
