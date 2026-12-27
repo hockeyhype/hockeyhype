@@ -758,6 +758,12 @@
      "serie": "U13 Röd Uppland",
      "kategori": "U13P",
      "endast_tabell": true
+    },
+    {
+     "id": "22660",
+     "serie": "U16 P US grupp 1",
+     "kategori": "U16P",
+     "endast_tabell": false
     }
    ]
   },
